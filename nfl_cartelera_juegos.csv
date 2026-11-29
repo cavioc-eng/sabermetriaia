@@ -1,1 +1,31 @@
 equipo1,equipo2,hora,sede,ganador,total_puntos,es_jugada_fija,analisis_es,analisis_en
+Cincinnati Bengals,New Orleans Saints,13:00,Paycor Stadium,Cincinnati Bengals,49.5,True,"• <b>Récord y Forma:</b> Cincinnati Bengals (4-7, P-G-P-P-G, PF/J 26.0/PA/J 27.1) vs. New Orleans Saints (4-7, G-P-P-P-P, PF/J 22.3/PA/J 24.4).
+• <b>Lectura del Modelo:</b> Proyección inclinada a Cincinnati Bengals con referencia de 49.5 pts y confianza del 62.5%.","• <b>Record & Form:</b> Cincinnati Bengals (4-7, P-G-P-P-G, PF/G 26.0/PA/G 27.1) vs. New Orleans Saints (4-7, G-P-P-P-P, PF/G 22.3/PA/G 24.4).
+• <b>Model Read:</b> Leans toward Cincinnati Bengals with 49.5 total reference and 62.5% confidence."
+Houston Texans,Baltimore Ravens,13:00,NRG Stadium,Baltimore Ravens,51.5,False,"• <b>Récord y Forma:</b> Houston Texans (8-4, P-G-G-G-P, PF/J 23.2/PA/J 19.6) vs. Baltimore Ravens (8-4, G-P-G-G-P, PF/J 29.5/PA/J 24.1).
+• <b>Lectura del Modelo:</b> Proyección inclinada a Baltimore Ravens con referencia de 51.5 pts y confianza del 56.5%.","• <b>Record & Form:</b> Houston Texans (8-4, P-G-G-G-P, PF/G 23.2/PA/G 19.6) vs. Baltimore Ravens (8-4, G-P-G-G-P, PF/G 29.5/PA/G 24.1).
+• <b>Model Read:</b> Leans toward Baltimore Ravens with 51.5 total reference and 56.5% confidence."
+Indianapolis Colts,New York Giants,13:00,Lucas Oil Stadium,Indianapolis Colts,44.5,False,"• <b>Récord y Forma:</b> Indianapolis Colts (6-6, G-P-P-G-P, PF/J 21.0/PA/J 22.3) vs. New York Giants (2-9, P-P-P-P-P, PF/J 15.0/PA/J 23.1).
+• <b>Lectura del Modelo:</b> Proyección inclinada a Indianapolis Colts con referencia de 44.5 pts y confianza del 61.0%.","• <b>Record & Form:</b> Indianapolis Colts (6-6, G-P-P-G-P, PF/G 21.0/PA/G 22.3) vs. New York Giants (2-9, P-P-P-P-P, PF/G 15.0/PA/G 23.1).
+• <b>Model Read:</b> Leans toward Indianapolis Colts with 44.5 total reference and 61.0% confidence."
+Jacksonville Jaguars,Tennessee Titans,13:00,EverBank Stadium,Tennessee Titans,42.5,False,"• <b>Récord y Forma:</b> Jacksonville Jaguars (2-9, P-P-P-P-G, PF/J 17.5/PA/J 26.7) vs. Tennessee Titans (3-8, P-P-G-P-P, PF/J 17.7/PA/J 25.3).
+• <b>Lectura del Modelo:</b> Proyección inclinada a Tennessee Titans con referencia de 42.5 pts y confianza del 54.0%.","• <b>Record & Form:</b> Jacksonville Jaguars (2-9, P-P-P-P-G, PF/G 17.5/PA/G 26.7) vs. Tennessee Titans (3-8, P-P-G-P-P, PF/G 17.7/PA/G 25.3).
+• <b>Model Read:</b> Leans toward Tennessee Titans with 42.5 total reference and 54.0% confidence."
+Miami Dolphins,New York Jets,13:00,Hard Rock Stadium,Miami Dolphins,46.5,False,"• <b>Récord y Forma:</b> Miami Dolphins (6-5, G-G-G-P-G, PF/J 21.6/PA/J 20.8) vs. New York Jets (4-7, P-P-G-P-P, PF/J 19.3/PA/J 21.3).
+• <b>Lectura del Modelo:</b> Proyección inclinada a Miami Dolphins con referencia de 46.5 pts y confianza del 59.0%.","• <b>Record & Form:</b> Miami Dolphins (6-5, G-G-G-P-G, PF/G 21.6/PA/G 20.8) vs. New York Jets (4-7, P-P-G-P-P, PF/G 19.3/PA/G 21.3).
+• <b>Model Read:</b> Leans toward Miami Dolphins with 46.5 total reference and 59.0% confidence."
+Minnesota Vikings,Atlanta Falcons,13:00,U.S. Bank Stadium,Minnesota Vikings,47.5,False,"• <b>Récord y Forma:</b> Minnesota Vikings (9-2, G-G-G-P-G, PF/J 25.8/PA/J 17.5) vs. Atlanta Falcons (6-5, P-P-G-P-G, PF/J 21.9/PA/J 22.9).
+• <b>Lectura del Modelo:</b> Proyección inclinada a Minnesota Vikings con referencia de 47.5 pts y confianza del 64.5%.","• <b>Record & Form:</b> Minnesota Vikings (9-2, G-G-G-P-G, PF/G 25.8/PA/G 17.5) vs. Atlanta Falcons (6-5, P-P-G-P-G, PF/G 21.9/PA/G 22.9).
+• <b>Model Read:</b> Leans toward Minnesota Vikings with 47.5 total reference and 64.5% confidence."
+Los Angeles Chargers,New England Patriots,16:05,SoFi Stadium,Los Angeles Chargers,43.5,False,"• <b>Récord y Forma:</b> Los Angeles Chargers (7-4, G-G-P-G-G, PF/J 20.4/PA/J 16.0) vs. New England Patriots (3-9, P-P-P-G-P, PF/J 16.5/PA/J 23.0).
+• <b>Lectura del Modelo:</b> Proyección inclinada a Los Angeles Chargers con referencia de 43.5 pts y confianza del 66.0%.","• <b>Record & Form:</b> Los Angeles Chargers (7-4, G-G-P-G-G, PF/G 20.4/PA/G 16.0) vs. New England Patriots (3-9, P-P-P-G-P, PF/G 16.5/PA/G 23.0).
+• <b>Model Read:</b> Leans toward Los Angeles Chargers with 43.5 total reference and 66.0% confidence."
+Arizona Cardinals,Washington Commanders,16:25,State Farm Stadium,Washington Commanders,48.5,False,"• <b>Récord y Forma:</b> Arizona Cardinals (6-5, G-P-G-G-P, PF/J 22.5/PA/J 21.7) vs. Washington Commanders (7-5, P-P-P-G-G, PF/J 27.3/PA/J 22.0).
+• <b>Lectura del Modelo:</b> Proyección inclinada a Washington Commanders con referencia de 48.5 pts y confianza del 57.5%.","• <b>Record & Form:</b> Arizona Cardinals (6-5, G-P-G-G-P, PF/G 22.5/PA/G 21.7) vs. Washington Commanders (7-5, P-P-P-G-G, PF/G 27.3/PA/G 22.0).
+• <b>Model Read:</b> Leans toward Washington Commanders with 48.5 total reference and 57.5% confidence."
+San Francisco 49ers,Seattle Seahawks,16:25,Levi's Stadium,San Francisco 49ers,47.5,False,"• <b>Récord y Forma:</b> San Francisco 49ers (5-6, P-G-P-G-P, PF/J 24.4/PA/J 22.4) vs. Seattle Seahawks (6-5, G-G-P-P-G, PF/J 23.1/PA/J 22.5).
+• <b>Lectura del Modelo:</b> Proyección inclinada a San Francisco 49ers con referencia de 47.5 pts y confianza del 58.5%.","• <b>Record & Form:</b> San Francisco 49ers (5-6, P-G-P-G-P, PF/G 24.4/PA/G 22.4) vs. Seattle Seahawks (6-5, G-G-P-P-G, PF/G 23.1/PA/G 22.5).
+• <b>Model Read:</b> Leans toward San Francisco 49ers with 47.5 total reference and 58.5% confidence."
+Cleveland Browns,Las Vegas Raiders,20:20,Cleveland Browns Stadium,Cleveland Browns,40.5,False,"• <b>Récord y Forma:</b> Cleveland Browns (3-8, P-G-P-P-P, PF/J 16.7/PA/J 24.4) vs. Las Vegas Raiders (2-9, P-P-P-P-P, PF/J 17.1/PA/J 26.5).
+• <b>Lectura del Modelo:</b> Proyección inclinada a Cleveland Browns con referencia de 40.5 pts y confianza del 60.0%.","• <b>Record & Form:</b> Cleveland Browns (3-8, P-G-P-P-P, PF/G 16.7/PA/G 24.4) vs. Las Vegas Raiders (2-9, P-P-P-P-P, PF/G 17.1/PA/G 26.5).
+• <b>Model Read:</b> Leans toward Cleveland Browns with 40.5 total reference and 60.0% confidence."
