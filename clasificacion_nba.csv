@@ -1,31 +1,31 @@
-conferencia,pos,equipo,zona,pj,g,p,pct,pt,dif,ppg,papg,racha_5,forma
-Oeste,1,San Antonio Spurs,Playoffs Directos,20,16,4,0.800,2327:2110,217,116.3,105.5,4/5 G,G-P-G-G-G
-Oeste,2,Los Angeles Lakers,Playoffs Directos,19,15,4,0.789,2245:2128,117,118.2,112.0,3/5 G,P-G-G-P-G
-Oeste,3,Houston Rockets,Playoffs Directos,20,15,5,0.750,2373:2181,192,118.7,109.0,4/5 G,G-G-G-P-G
-Oeste,4,Memphis Grizzlies,Playoffs Directos,20,15,5,0.750,2395:2212,183,119.8,110.6,4/5 G,G-G-G-P-G
-Oeste,5,Minnesota Timberwolves,Playoffs Directos,20,14,6,0.700,2317:2124,193,115.8,106.2,3/5 G,P-G-G-G-P
-Oeste,6,Portland Trail Blazers,Playoffs Directos,19,13,6,0.684,2218:2081,137,116.7,109.5,4/5 G,G-G-G-P-G
-Oeste,7,Denver Nuggets,Play-In,17,11,6,0.647,1976:1955,21,116.2,115.0,4/5 G,G-P-G-G-G
-Oeste,8,Dallas Mavericks,Play-In,19,12,7,0.632,2144:2122,22,112.8,111.7,5/5 G,G-G-G-G-G
-Oeste,9,Golden State Warriors,Play-In,19,10,9,0.526,2114:2131,-17,111.3,112.2,2/5 G,P-G-G-P-P
-Oeste,10,Oklahoma City Thunder,Play-In,20,10,10,0.500,2258:2216,42,112.9,110.8,1/5 G,P-P-P-P-G
-Oeste,11,Phoenix Suns,Fuera de Play-In,18,9,9,0.500,2044:2069,-25,113.6,114.9,3/5 G,P-P-G-G-G
-Oeste,12,New Orleans Pelicans,Fuera de Play-In,20,6,14,0.300,2281:2432,-151,114.0,121.6,1/5 G,G-P-P-P-P
-Oeste,13,Los Angeles Clippers,Fuera de Play-In,18,4,14,0.222,1972:2100,-128,109.6,116.7,0/5 G,P-P-P-P-P
-Oeste,14,Utah Jazz,Fuera de Play-In,20,3,17,0.150,2156:2312,-156,107.8,115.6,1/5 G,P-P-P-P-G
-Oeste,15,Sacramento Kings,Fuera de Play-In,18,2,16,0.111,1926:2158,-232,107.0,119.9,0/5 G,P-P-P-P-P
-Este,1,Philadelphia 76ers,Playoffs Directos,21,16,5,0.762,2390:2364,26,113.8,112.6,3/5 G,P-G-G-P-G
-Este,2,Detroit Pistons,Playoffs Directos,18,12,6,0.667,2031:1921,110,112.8,106.7,3/5 G,G-G-P-P-G
-Este,3,Atlanta Hawks,Playoffs Directos,18,12,6,0.667,2071:2017,54,115.1,112.1,5/5 G,G-G-G-G-G
-Este,4,Boston Celtics,Playoffs Directos,19,12,7,0.632,2108:1939,169,110.9,102.1,1/5 G,P-G-P-P-P
-Este,5,New York Knicks,Playoffs Directos,19,12,7,0.632,2078:1965,113,109.4,103.4,4/5 G,P-G-G-G-G
-Este,6,Miami Heat,Playoffs Directos,18,11,7,0.611,2143:2127,16,119.1,118.2,4/5 G,G-P-G-G-G
-Este,7,Cleveland Cavaliers,Play-In,19,9,10,0.474,2230:2223,7,117.4,117.0,2/5 G,P-P-G-P-G
-Este,8,Orlando Magic,Play-In,18,8,10,0.444,1942:2001,-59,107.9,111.2,2/5 G,G-P-P-G-P
-Este,9,Toronto Raptors,Play-In,18,7,11,0.389,2020:1998,22,112.2,111.0,2/5 G,G-P-G-P-P
-Este,10,Chicago Bulls,Play-In,19,7,12,0.368,2203:2313,-110,115.9,121.7,3/5 G,G-G-G-P-P
-Este,11,Washington Wizards,Fuera de Play-In,20,7,13,0.350,2193:2324,-131,109.7,116.2,3/5 G,P-P-G-G-G
-Este,12,Indiana Pacers,Fuera de Play-In,20,6,14,0.300,2217:2302,-85,110.8,115.1,1/5 G,P-P-G-P-P
-Este,13,Brooklyn Nets,Fuera de Play-In,19,5,14,0.263,2101:2261,-160,110.6,119.0,2/5 G,G-P-G-P-P
-Este,14,Charlotte Hornets,Fuera de Play-In,18,4,14,0.222,1831:1999,-168,101.7,111.1,0/5 G,P-P-P-P-P
-Este,15,Milwaukee Bucks,Fuera de Play-In,21,3,18,0.143,2289:2508,-219,109.0,119.4,2/5 G,G-P-P-G-P
+conferencia,pos,equipo,pj,g,p,pct,pt,dif,ppg,papg,racha_5,forma
+Oeste,1,San Antonio Spurs,21,17,4,0.810,2453:2215,238,116.8,105.5,4/5 G,G-G-P-G-G
+Oeste,2,Los Angeles Lakers,20,16,4,0.800,2348:2223,125,117.4,111.2,3/5 G,G-P-G-G-P
+Oeste,3,Houston Rockets,20,15,5,0.750,2373:2181,192,118.7,109.0,3/5 G,G-G-P-P-G
+Oeste,4,Minnesota Timberwolves,21,15,6,0.714,2433:2222,211,115.9,105.8,4/5 G,G-P-G-G-G
+Oeste,5,Memphis Grizzlies,21,15,6,0.714,2490:2315,175,118.6,110.2,3/5 G,P-G-G-G-P
+Oeste,6,Portland Trail Blazers,20,14,6,0.700,2330:2190,140,116.5,109.5,4/5 G,G-G-G-G-P
+Oeste,7,Dallas Mavericks,19,12,7,0.632,2144:2122,22,112.8,111.7,5/5 G,G-G-G-G-G
+Oeste,8,Denver Nuggets,18,11,7,0.611,2081:2073,8,115.6,115.2,3/5 G,P-G-P-G-G
+Oeste,9,Golden State Warriors,20,11,9,0.550,2219:2234,-15,111.0,111.7,3/5 G,G-P-G-G-P
+Oeste,10,Oklahoma City Thunder,20,10,10,0.500,2258:2216,42,112.9,110.8,1/5 G,P-P-P-P-G
+Oeste,11,Phoenix Suns,19,9,10,0.474,2149:2181,-32,113.1,114.8,2/5 G,P-P-P-G-G
+Oeste,12,New Orleans Pelicans,21,6,15,0.286,2390:2544,-154,113.8,121.1,1/5 G,P-G-P-P-P
+Oeste,13,Los Angeles Clippers,19,4,15,0.211,2075:2205,-130,109.2,116.1,0/5 G,P-P-P-P-P
+Oeste,14,Utah Jazz,21,4,17,0.190,2268:2417,-149,108.0,115.1,1/5 G,G-P-P-P-P
+Oeste,15,Sacramento Kings,19,2,17,0.105,2024:2274,-250,106.5,119.7,1/5 G,P-P-P-G-P
+Este,1,Philadelphia 76ers,21,16,5,0.762,2390:2364,26,113.8,112.6,3/5 G,P-G-G-P-G
+Este,2,Atlanta Hawks,19,13,6,0.684,2203:2125,78,115.9,111.8,5/5 G,G-G-G-G-G
+Este,3,Detroit Pistons,19,12,7,0.632,2132:2029,103,112.2,106.8,2/5 G,P-G-G-P-P
+Este,4,Miami Heat,19,12,7,0.632,2267:2246,21,119.3,118.2,4/5 G,G-G-P-G-G
+Este,5,Boston Celtics,20,12,8,0.600,2213:2065,148,110.7,103.2,1/5 G,P-P-G-P-P
+Este,6,New York Knicks,20,12,8,0.600,2186:2097,89,109.3,104.8,3/5 G,P-P-G-G-G
+Este,7,Orlando Magic,19,9,10,0.474,2050:2102,-52,107.9,110.6,3/5 G,G-G-P-P-G
+Este,8,Cleveland Cavaliers,20,9,11,0.450,2349:2347,2,117.5,117.3,1/5 G,P-P-P-G-P
+Este,9,Toronto Raptors,19,8,11,0.421,2138:2103,35,112.5,110.7,3/5 G,G-G-P-G-P
+Este,10,Chicago Bulls,19,7,12,0.368,2203:2313,-110,115.9,121.7,3/5 G,G-G-G-P-P
+Este,11,Washington Wizards,20,7,13,0.350,2193:2324,-131,109.7,116.2,3/5 G,P-P-G-G-G
+Este,12,Indiana Pacers,20,6,14,0.300,2217:2302,-85,110.8,115.1,1/5 G,P-P-G-P-P
+Este,13,Brooklyn Nets,19,5,14,0.263,2101:2261,-160,110.6,119.0,2/5 G,G-P-G-P-P
+Este,14,Charlotte Hornets,18,4,14,0.222,1831:1999,-168,101.7,111.1,0/5 G,P-P-P-P-P
+Este,15,Milwaukee Bucks,21,3,18,0.143,2289:2508,-219,109.0,119.4,2/5 G,G-P-P-G-P
