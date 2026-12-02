@@ -1,26 +1,20 @@
 fecha,titulo,subtitulo,contenido
-2026-11-30,📰 Boletín Sabermétrico NBA — Cierre 29 Nov & Jornada Lunes 30 Nov (7 Juegos),Actualizado / Updated: 30 de Noviembre / November 30,"### 🇪🇸 ESPAÑOL: Cierre 29/11 y Previa NBA Lunes 30/11/2026 (7 Partidos)
+2026-12-02,📰 Boletín Forense & Sabermétrico NBA — Auditoría y Cartelera 02 Dic (11 Juegos),"Actualizado / Updated: 02 de Diciembre / December 02, 2026","### 🇪🇸 ESPAÑOL: Auditoría Forense, Recalibración del Modelo y Cartelera NBA (02/12/2026)
 
-El cierre del domingo **29/11** en la NBA dejó un balance de **4/10 (40.0%)**, actualizando nuestro acumulado global a **126/197 (64.0%)**. Tras auditar los 30 equipos de la clasificación y ajustar el peso de la forma reciente (últimos 5 juegos) frente al promedio acumulado, presentamos la jornada de hoy **lunes 30 de noviembre** (7 partidos):
+Tras auditar los **30 días registrados (`212` juegos, `131/212` = `61.8%` en NBA)** y tras la jornada del **01/12 (`1/8`, `12.5%`)**, detectamos deriva del modelo entre la primera quincena (`77/98`, `78.6%`) y la segunda (`54/114`, `47.4%`). Por ello aplicamos controles internos de calibración: menor sensibilidad a rachas volátiles, mayor peso al diferencial neto (`PPG - PAPG`) y clasificación explícita de nivel de señal (**ALTA**, **MEDIA**, **AJUSTADA**). La **NFL** permanece en **25/40 (`62.5%`)** hasta el **03/12/2026**.
 
-* **Milwaukee Bucks vs. San Antonio Spurs (20:00):** Proyección a **San Antonio Spurs ⭐ (-14.5 | 72.5%)**.
-* **Brooklyn Nets vs. Oklahoma City Thunder (19:30):** Proyección a **Oklahoma City Thunder (-4.5 | 61.4%)**.
-* **Charlotte Hornets vs. Washington Wizards (19:00):** Proyección a **Washington Wizards (-3.5 | 57.3%)**.
-* **Sacramento Kings vs. New Orleans Pelicans (22:00):** Proyección a **New Orleans Pelicans (-2.5 | 57.2%)**.
-* **Detroit Pistons vs. Denver Nuggets (19:00):** Proyección a **Detroit Pistons (-4.0 | 55.9%)**.
-* **Houston Rockets vs. Los Angeles Lakers (19:30):** Proyección a **Houston Rockets (-4.0 | 55.3%)**.
-* **Dallas Mavericks vs. Boston Celtics (20:00):** Proyección a **Dallas Mavericks (-1.5 | 53.0%)**.
+Para hoy miércoles **02/12/2026** (11 juegos NBA, horarios VET):
+* **Señal ALTA (`>=62.0%`):** **Boston Celtics** (`71.2%` calibrada / `+16.4` dif. neta vs. Charlotte), **Oklahoma City Thunder** (`65.6%` vs. Brooklyn), **San Antonio Spurs** (`66.7%` vs. Toronto) y **Phoenix Suns** (`66.1%` vs. Sacramento).
+* **Señal MEDIA (`55.0%–61.9%`):** **Atlanta Hawks** (`62.9%` vs. Indiana), **Philadelphia 76ers** (`59.0%` vs. Denver) y **Dallas Mavericks** (`58.1%` vs. Orlando).
+* **Señal AJUSTADA (`<55.0%`, vigilar quintetos y bajas):** **Detroit Pistons** vs. Memphis Grizzlies (`52.2%`), **New York Knicks** en Milwaukee Bucks (`63.1%` / margen moderado), **Los Angeles Lakers** en New Orleans Pelicans (`63.3%`) y **Minnesota Timberwolves** en Los Angeles Clippers (`66.6%`).
 
 ---
 
-### 🇺🇸 ENGLISH: Nov 29 Recap & NBA Monday Preview — November 30, 2026 (7 Games)
+### 🇺🇸 ENGLISH: Forensic Audit, Model Recalibration & Wednesday NBA Slate (Dec 2, 2026)
 
-Sunday's **Nov 29** NBA slate finished **4/10 (40.0%)**, bringing our cumulative NBA record to **126-71 (64.0%)**. After auditing all 30 standings and recalibrating recent 5-game momentum weighting, here is today's **7-game Monday slate**:
+Auditing all **30 tracked days (`212` games, `131-81` = `61.8%` in NBA)**—including Tuesday's **1-8 (`12.5%`)** slate—revealed model drift between the first half (`77-21`, `78.6%`) and second half (`54-60`, `47.4%`). We applied internal calibration controls with dampened streak noise, net scoring differential (`PPG - PAPG`), and explicit signal tiers (**HIGH**, **MEDIUM**, **TIGHT**). **NFL** holds at **25-15 (`62.5%`)** until **Dec 3, 2026**.
 
-* **Milwaukee Bucks vs. San Antonio Spurs (20:00):** Leans toward **San Antonio Spurs ⭐ (-14.5 | 72.5%)**.
-* **Brooklyn Nets vs. Oklahoma City Thunder (19:30):** Leans toward **Oklahoma City Thunder (-4.5 | 61.4%)**.
-* **Charlotte Hornets vs. Washington Wizards (19:00):** Leans toward **Washington Wizards (-3.5 | 57.3%)**.
-* **Sacramento Kings vs. New Orleans Pelicans (22:00):** Leans toward **New Orleans Pelicans (-2.5 | 57.2%)**.
-* **Detroit Pistons vs. Denver Nuggets (19:00):** Leans toward **Detroit Pistons (-4.0 | 55.9%)**.
-* **Houston Rockets vs. Los Angeles Lakers (19:30):** Leans toward **Houston Rockets (-4.0 | 55.3%)**.
-* **Dallas Mavericks vs. Boston Celtics (20:00):** Leans toward **Dallas Mavericks (-1.5 | 53.0%)**."
+Today's **Wednesday, Dec 2, 2026 NBA** slate (11 games, VET times):
+* **HIGH Signal (`>=62.0%`):** **Boston Celtics** (`71.2%` calibrated / `+16.4` net diff vs. Charlotte), **Oklahoma City Thunder** (`65.6%` vs. Brooklyn), **San Antonio Spurs** (`66.7%` vs. Toronto), and **Phoenix Suns** (`66.1%` vs. Sacramento).
+* **MEDIUM Signal (`55.0%–61.9%`):** **Atlanta Hawks** (`62.9%` vs. Indiana), **Philadelphia 76ers** (`59.0%` vs. Denver), and **Dallas Mavericks** (`58.1%` vs. Orlando).
+* **TIGHT / Watch Lineup Spots:** **Detroit Pistons** vs. Memphis Grizzlies (`52.2%`), **New York Knicks** at Milwaukee Bucks, **Los Angeles Lakers** at New Orleans Pelicans, and **Minnesota Timberwolves** at Los Angeles Clippers—verify final injury and lineup reports prior to tip-off."
