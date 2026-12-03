@@ -1,20 +1,20 @@
 fecha,titulo,subtitulo,contenido
-2026-12-02,📰 Boletín Forense & Sabermétrico NBA — Auditoría y Cartelera 02 Dic (11 Juegos),"Actualizado / Updated: 02 de Diciembre / December 02, 2026","### 🇪🇸 ESPAÑOL: Auditoría Forense, Recalibración del Modelo y Cartelera NBA (02/12/2026)
+2026-12-03,📰 Boletín Sabermétrico NBA — Auditoría 02 Dic (7/11) & Cartelera 03 Dic (3 Juegos),"Actualizado / Updated: 03 de Diciembre / December 03, 2026","### 🇪🇸 ESPAÑOL: Auditoría Jornada 02/12 y Cartelera NBA Jueves 03/12/2026 (3 Juegos)
 
-Tras auditar los **30 días registrados (`212` juegos, `131/212` = `61.8%` en NBA)** y tras la jornada del **01/12 (`1/8`, `12.5%`)**, detectamos deriva del modelo entre la primera quincena (`77/98`, `78.6%`) y la segunda (`54/114`, `47.4%`). Por ello aplicamos controles internos de calibración: menor sensibilidad a rachas volátiles, mayor peso al diferencial neto (`PPG - PAPG`) y clasificación explícita de nivel de señal (**ALTA**, **MEDIA**, **AJUSTADA**). La **NFL** permanece en **25/40 (`62.5%`)** hasta el **03/12/2026**.
+Ayer miércoles **02/12** en la **NBA** cerramos con **7/11 (`63.6%`)** tras la recalibración del modelo, elevando el acumulado global auditado a **138/223 (`61.9%`)**. Acertamos **Minnesota Timberwolves** (`124-122`), **Phoenix Suns** (`116-101`), **Los Angeles Lakers** (`129-123` con `45` pts de Luka Dončić), **San Antonio Spurs** (`120-109` con `34` pts de Victor Wembanyama), **Boston Celtics** (`105-99`), **Detroit Pistons** (`97-89`) y **Philadelphia 76ers** (`119-103`), mientras que las sorpresas llegaron con **Brooklyn Nets** (`119-111` en Oklahoma City), **Indiana Pacers** (`127-119` en Atlanta), **Orlando Magic** (`104-96` en Dallas) y **Milwaukee Bucks** (`114-103` ante New York Knicks). En la **NFL**, el acumulado se ubica en **25/40 (`62.5%`)** con actividad hoy en el duelo de Thursday Night Football.
 
-Para hoy miércoles **02/12/2026** (11 juegos NBA, horarios VET):
-* **Señal ALTA (`>=62.0%`):** **Boston Celtics** (`71.2%` calibrada / `+16.4` dif. neta vs. Charlotte), **Oklahoma City Thunder** (`65.6%` vs. Brooklyn), **San Antonio Spurs** (`66.7%` vs. Toronto) y **Phoenix Suns** (`66.1%` vs. Sacramento).
-* **Señal MEDIA (`55.0%–61.9%`):** **Atlanta Hawks** (`62.9%` vs. Indiana), **Philadelphia 76ers** (`59.0%` vs. Denver) y **Dallas Mavericks** (`58.1%` vs. Orlando).
-* **Señal AJUSTADA (`<55.0%`, vigilar quintetos y bajas):** **Detroit Pistons** vs. Memphis Grizzlies (`52.2%`), **New York Knicks** en Milwaukee Bucks (`63.1%` / margen moderado), **Los Angeles Lakers** en New Orleans Pelicans (`63.3%`) y **Minnesota Timberwolves** en Los Angeles Clippers (`66.6%`).
+Para hoy jueves **03/12/2026** tenemos una cartelera corta de **3 partidos NBA** (horarios VET):
+* **Utah Jazz @ Portland Trail Blazers (`23:00 VET`):** **Portland Trail Blazers** (`58.0%` — Señal **MEDIA**, dif. neta `+12.0`).
+* **Washington Wizards @ Miami Heat (`20:30 VET`):** **Miami Heat** (`56.1%` — Señal **MEDIA**, dif. neta `+8.0`).
+* **Cleveland Cavaliers @ Chicago Bulls (`21:00 VET`):** **Chicago Bulls** (`51.0%` — Señal **AJUSTADA**, dif. neta `-4.0` — revisar alineaciones).
 
 ---
 
-### 🇺🇸 ENGLISH: Forensic Audit, Model Recalibration & Wednesday NBA Slate (Dec 2, 2026)
+### 🇺🇸 ENGLISH: Dec 2 Recap & Thursday Dec 3 NBA Slate (3 Games)
 
-Auditing all **30 tracked days (`212` games, `131-81` = `61.8%` in NBA)**—including Tuesday's **1-8 (`12.5%`)** slate—revealed model drift between the first half (`77-21`, `78.6%`) and second half (`54-60`, `47.4%`). We applied internal calibration controls with dampened streak noise, net scoring differential (`PPG - PAPG`), and explicit signal tiers (**HIGH**, **MEDIUM**, **TIGHT**). **NFL** holds at **25-15 (`62.5%`)** until **Dec 3, 2026**.
+Wednesday's **Dec 2 NBA** slate finished **7-4 (`63.6%`)** following our forensic model recalibration, lifting our overall verified NBA record to **138-85 (`61.9%`)**. Hits came on **Minnesota Timberwolves** (`124-122`), **Phoenix Suns** (`116-101`), **Los Angeles Lakers** (`129-123` behind Luka Dončić's `45` points), **San Antonio Spurs** (`120-109` with Victor Wembanyama scoring `34`), **Boston Celtics** (`105-99`), **Detroit Pistons** (`97-89`), and **Philadelphia 76ers** (`119-103`), while upsets came from **Brooklyn Nets** (`119-111` at OKC), **Indiana Pacers** (`127-119` at Atlanta), **Orlando Magic** (`104-96` at Dallas), and **Milwaukee Bucks** (`114-103` over NYK). **NFL** stands at **25-15 (`62.5%`)** entering Thursday Night Football.
 
-Today's **Wednesday, Dec 2, 2026 NBA** slate (11 games, VET times):
-* **HIGH Signal (`>=62.0%`):** **Boston Celtics** (`71.2%` calibrated / `+16.4` net diff vs. Charlotte), **Oklahoma City Thunder** (`65.6%` vs. Brooklyn), **San Antonio Spurs** (`66.7%` vs. Toronto), and **Phoenix Suns** (`66.1%` vs. Sacramento).
-* **MEDIUM Signal (`55.0%–61.9%`):** **Atlanta Hawks** (`62.9%` vs. Indiana), **Philadelphia 76ers** (`59.0%` vs. Denver), and **Dallas Mavericks** (`58.1%` vs. Orlando).
-* **TIGHT / Watch Lineup Spots:** **Detroit Pistons** vs. Memphis Grizzlies (`52.2%`), **New York Knicks** at Milwaukee Bucks, **Los Angeles Lakers** at New Orleans Pelicans, and **Minnesota Timberwolves** at Los Angeles Clippers—verify final injury and lineup reports prior to tip-off."
+Today's **Thursday, Dec 3, 2026 NBA** slate features **3 matchups** (VET times):
+* **Utah Jazz at Portland Trail Blazers (`11:00 PM VET`):** **Portland Trail Blazers** (`58.0%` — **MEDIUM** signal, `+12.0` net diff).
+* **Washington Wizards at Miami Heat (`8:30 PM VET`):** **Miami Heat** (`56.1%` — **MEDIUM** signal, `+8.0` net diff).
+* **Cleveland Cavaliers at Chicago Bulls (`9:00 PM VET`):** **Chicago Bulls** (`51.0%` — **TIGHT** signal, `-4.0` net diff — monitor lineups)."
