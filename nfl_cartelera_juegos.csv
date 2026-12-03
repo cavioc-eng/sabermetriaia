@@ -1,2 +1,2 @@
-equipo1,equipo2,hora,sede,ganador,total_puntos,es_jugada_fija,analisis_es,analisis_en
-Tampa Bay Buccaneers,Carolina Panthers,20:15,Raymond James Stadium,Tampa Bay Buccaneers,46.5,True,"• <b>Récord y Eficiencia:</b> Tampa Bay Buccaneers (3-7, Net +1.4 pts/j, P-P-G-G-P) vs. Carolina Panthers (5-5, Net -1.5 pts/j, G-G-P-P-P).<br>• <b>Lectura del Modelo (4 Capas):</b> Proyección inclinada a Tampa Bay Buccaneers (-3.5) con total ref. de 46.5 pts y confianza del 53.8%.","• <b>Record & Efficiency:</b> Tampa Bay Buccaneers (3-7, Net +1.4 pts/g, P-P-G-G-P) vs. Carolina Panthers (5-5, Net -1.5 pts/g, G-G-P-P-P).<br>• <b>4-Layer Model Read:</b> Leans toward Tampa Bay Buccaneers (-3.5) with 46.5 total ref. and 53.8% confidence."
+hora,equipo1,equipo2,ganador,margen_proyectado,confianza,nivel_senal,diferencia_neta,total_estimado
+21:15,Kansas City Chiefs,Los Angeles Rams,Kansas City Chiefs,-2.5,53.8,AJUSTADA,-2.8,42.3

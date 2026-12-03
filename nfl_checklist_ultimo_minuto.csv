@@ -1,2 +1,2 @@
-partido,estado,alerta_notas,cambio_perspectiva
-Tampa Bay Buccaneers vs Carolina Panthers,Inactivos 90 min antes (20:15),"Cierre de Semana 12: Tampa Bay Buccaneers (3-7, Net +1.4) vs Carolina Panthers (5-5, Net -1.5); revisar inactivos.","Proyección Tampa Bay Buccaneers (-3.5, 53.8% conf.); confirmar reportes de lesiones antes del kickoff."
+hora,partido,lectura_modelo,probabilidad,nivel_senal,estado_verificacion
+21:15,Kansas City Chiefs @ Los Angeles Rams,Kansas City Chiefs (-2.5),53.8%,AJUSTADA,Verificar reporte de lesiones y clima en SoFi Stadium antes del kickoff
