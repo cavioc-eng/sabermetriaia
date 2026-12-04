@@ -1,4 +1,3 @@
 hora,equipo1,equipo2,ganador,margen_proyectado,confianza,nivel_senal,diferencia_neta,total_estimado
-20:30,Washington Wizards,Miami Heat,Miami Heat,7.2,56.1,MEDIA,8.0,230.0
-21:00,Cleveland Cavaliers,Chicago Bulls,Chicago Bulls,0.4,51.0,AJUSTADA,-4.0,235.0
-23:00,Utah Jazz,Portland Trail Blazers,Portland Trail Blazers,9.4,58.0,MEDIA,12.0,223.0
+20:00,Philadelphia 76ers,Atlanta Hawks,Philadelphia 76ers,-1.5,51.3,AJUSTADA,1.0,225.5
+22:30,San Antonio Spurs,Dallas Mavericks,San Antonio Spurs,-4.0,53.4,AJUSTADA,-11.0,222.5

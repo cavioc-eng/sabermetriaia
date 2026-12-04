@@ -1,4 +1,3 @@
 hora,partido,lectura_modelo,probabilidad,nivel_senal,estado_verificacion
-20:30,Washington Wizards @ Miami Heat,Miami Heat (-6.5),56.1%,MEDIA,"Auditar quintetos, lesiones y descanso previo al salto inicial"
-21:00,Cleveland Cavaliers @ Chicago Bulls,Chicago Bulls (-2.5),51.0%,AJUSTADA,"Auditar quintetos, lesiones y descanso previo al salto inicial"
-23:00,Utah Jazz @ Portland Trail Blazers,Portland Trail Blazers (-7.5),58.0%,MEDIA,"Auditar quintetos, lesiones y descanso previo al salto inicial"
+20:00,Philadelphia 76ers @ Atlanta Hawks (Cuartos de Final NBA Cup),Philadelphia 76ers (+2.5),51.3%,AJUSTADA,"Verificar quintetos, bajas y rotación eliminatoria de NBA Cup antes del salto"
+22:30,San Antonio Spurs @ Dallas Mavericks (Cuartos de Final NBA Cup),San Antonio Spurs (-3.5),53.4%,AJUSTADA,"Verificar quintetos, bajas y rotación eliminatoria de NBA Cup antes del salto"
