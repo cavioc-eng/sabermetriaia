@@ -64,12 +64,44 @@ st.markdown(
             color: #f4d06f;
             border: 1px solid rgba(212, 175, 55, 0.38);
         }
+        /* Alto contraste en etiquetas, métricas, pestañas y subtítulos sobre fondo oscuro */
+        [data-testid="stMetricLabel"],
+        [data-testid="stMetricLabel"] p,
+        .stMarkdown,
+        .stMarkdown p,
+        .stMarkdown h1,
+        .stMarkdown h2,
+        .stMarkdown h3,
+        .stMarkdown h4,
+        [data-testid="stCaptionContainer"],
+        .stRadio label,
+        .stSelectbox label {
+            color: #eef2f7 !important;
+        }
+        [data-testid="stMetricValue"] {
+            color: #ffffff !important;
+            font-weight: 800 !important;
+        }
+        button[data-baseweb="tab"] {
+            color: #d6dfec !important;
+            font-weight: 700 !important;
+            font-size: 0.98rem !important;
+        }
+        button[data-baseweb="tab"][aria-selected="true"] {
+            color: #f4d06f !important;
+            border-bottom-color: #f4d06f !important;
+        }
+        [data-baseweb="select"] > div {
+            background-color: #132238 !important;
+            color: #ffffff !important;
+            border-color: rgba(212, 175, 55, 0.45) !important;
+        }
         .footer-clean {
             margin-top: 28px;
             padding-top: 14px;
-            border-top: 1px solid rgba(212, 175, 55, 0.2);
-            color: #9fb0c8;
-            font-size: 0.85rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.28);
+            color: #d6dfec;
+            font-size: 0.88rem;
             text-align: center;
         }
     </style>
