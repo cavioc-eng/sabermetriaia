@@ -61,7 +61,7 @@ st.markdown(
             border: 1px solid rgba(244, 208, 111, 0.32);
             border-radius: 14px;
             padding: 16px 18px;
-            margin-bottom: 12px;
+            margin-bottom: 8px;
         }
         .signal-pill {
             display: inline-block;
@@ -72,6 +72,15 @@ st.markdown(
             background: rgba(244, 208, 111, 0.18);
             color: #ffe082;
             border: 1px solid rgba(244, 208, 111, 0.5);
+        }
+        .dossier-box {
+            background: rgba(11, 22, 40, 0.92);
+            border-left: 3px solid #f4d06f;
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 10px;
+            color: #f1f5f9;
+            line-height: 1.55;
         }
         /* Forzar alto contraste en todo el árbol de Streamlit */
         [data-testid="stMetricLabel"],
@@ -92,17 +101,19 @@ st.markdown(
             color: #ffffff !important;
             font-weight: 800 !important;
         }
-        /* Botones de navegación de secciones bien visibles a simple vista */
-        div.stButton > button {
+        /* Botones de navegación y descarga bien visibles a simple vista */
+        div.stButton > button,
+        div.stDownloadButton > button {
             background-color: #162a4a !important;
             color: #f8fafc !important;
-            border: 1px solid rgba(244, 208, 111, 0.42) !important;
+            border: 1px solid rgba(244, 208, 111, 0.45) !important;
             border-radius: 10px !important;
             font-weight: 700 !important;
-            padding: 0.55rem 0.75rem !important;
+            padding: 0.55rem 0.85rem !important;
             width: 100% !important;
         }
-        div.stButton > button:hover {
+        div.stButton > button:hover,
+        div.stDownloadButton > button:hover {
             background-color: #213e6b !important;
             border-color: #f4d06f !important;
             color: #ffffff !important;
@@ -143,6 +154,125 @@ def compute_record(df: pd.DataFrame):
     a = int(df["aciertos"].sum())
     pct = round((a / j) * 100, 1) if j > 0 else 0.0
     return a, j, pct
+
+
+def build_reasoning_report(row: pd.Series, clf_df: pd.DataFrame, chk_df: pd.DataFrame, deporte: str, es: bool) -> str:
+    hora = str(row.get("hora", "—"))
+    vis = str(row.get("equipo1", ""))
+    loc = str(row.get("equipo2", ""))
+    gan = str(row.get("ganador", "—"))
+    conf = row.get("confianza", "—")
+    senal = str(row.get("nivel_senal", "—"))
+    dif_net = row.get("diferencia_neta", "—")
+    tot_est = row.get("total_estimado", "—")
+    margen = row.get("margen_proyectado", "—")
+
+    vis_info = {}
+    loc_info = {}
+    if not clf_df.empty and "equipo" in clf_df.columns:
+        v_match = clf_df[clf_df["equipo"] == vis]
+        l_match = clf_df[clf_df["equipo"] == loc]
+        if not v_match.empty:
+            vis_info = v_match.iloc[0].to_dict()
+        if not l_match.empty:
+            loc_info = l_match.iloc[0].to_dict()
+
+    nota_chk = ""
+    if not chk_df.empty and "partido" in chk_df.columns:
+        m_chk = chk_df[chk_df["partido"].astype(str).str.contains(vis, regex=False)]
+        if not m_chk.empty:
+            nota_chk = str(m_chk.iloc[0].get("estado_verificacion", ""))
+
+    def fmt_team(name: str, info: dict) -> str:
+        if not info:
+            return (
+                f"- {name}: Sin registro detallado en la tabla actual."
+                if es
+                else f"- {name}: Detailed standings record unavailable."
+            )
+        conf_t = info.get("conferencia", "—")
+        pos_t = info.get("pos", "—")
+        g_t = info.get("g", "—")
+        p_t = info.get("p", "—")
+        pct_t = info.get("pct", "—")
+        ppg_t = info.get("ppg", "—")
+        papg_t = info.get("papg", "—")
+        dif_t = info.get("dif", "—")
+        racha_t = info.get("racha_5", "—")
+        forma_t = info.get("forma", "—")
+        if es:
+            return (
+                f"- {name} (#{pos_t} Conf. {conf_t}): Balance {g_t}-{p_t} ({pct_t} %PG) | "
+                f"Ofensiva: {ppg_t} pts/j | Defensa: {papg_t} pts perm./j | Diferencial neto: {dif_t} | "
+                f"Forma reciente (últimos 5): {forma_t} ({racha_t})."
+            )
+        return (
+            f"- {name} (#{pos_t} {conf_t} Conf.): Record {g_t}-{p_t} ({pct_t} WIN%) | "
+            f"Offense: {ppg_t} PPG | Defense: {papg_t} PAPG | Net Diff: {dif_t} | "
+            f"Recent Form (Last 5): {forma_t} ({racha_t})."
+        )
+
+    fav_es_visitante = (gan == vis)
+    if es:
+        contexto_sede = (
+            f"{gan} juega como visitante y aun así sostiene la ventaja cuantitativa tras ajustar el factor localía."
+            if fav_es_visitante
+            else f"{gan} combina su perfil estadístico con la ventaja de localía en esta jornada."
+        )
+        justificacion_senal = (
+            "La señal es AJUSTADA porque el margen proyectado es estrecho; cualquier baja de última hora o variación de ritmo puede inclinar el cierre."
+            if str(senal).upper() == "AJUSTADA"
+            else f"La señal es {senal}, respaldada por una brecha clara en eficiencia neta y consistencia de resultados recientes."
+        )
+        lines = [
+            f"EXPEDIENTE ANALÍTICO — SABERMETRÍA IA ({deporte})",
+            f"Partido: {vis} @ {loc} | Hora: {hora} VET",
+            f"Proyección del Modelo: {gan} | Confianza: {conf}% | Señal: {senal}",
+            f"Margen Proyectado: {margen} | Diferencia Neta (Local vs. Visitante): {dif_net} | Total Estimado: {tot_est}",
+            "",
+            "1. HISTORIAL Y PERFIL ESTADÍSTICO DE LOS EQUIPOS",
+            fmt_team(vis, vis_info),
+            fmt_team(loc, loc_info),
+            "",
+            "2. RAZONAMIENTO CUANTITATIVO DE LA PREDICCIÓN",
+            f"- Balance de Sede y Eficiencia: {contexto_sede}",
+            f"- Ritmo y Producción Combinada: El cruce de promedios ofensivos y defensivos proyecta un total de {tot_est} puntos.",
+            f"- Lectura de Riesgo y Calibración: {justificacion_senal}",
+        ]
+        if nota_chk:
+            lines.extend(["", "3. CONTROL PREVIO AL INICIO", f"- {nota_chk}"])
+        lines.extend(["", "Fuente: https://sabermetriaia.streamlit.app/"])
+        return "\n".join(lines)
+
+    contexto_sede_en = (
+        f"{gan} plays on the road yet maintains the quantitative edge even after accounting for home-court/field advantage."
+        if fav_es_visitante
+        else f"{gan} pairs its statistical profile with home advantage in this matchup."
+    )
+    justificacion_en = (
+        "Signal is TIGHT due to a narrow projected margin; late lineup news or pace swings can decide the finish."
+        if str(senal).upper() == "AJUSTADA"
+        else f"Signal is {senal}, supported by a clear gap in net efficiency and recent 5-game consistency."
+    )
+    lines = [
+        f"QUANTITATIVE MATCHUP DOSSIER — WINOMETRY AI ({deporte})",
+        f"Matchup: {vis} at {loc} | Time: {hora} VET",
+        f"Model Projection: {gan} | Confidence: {conf}% | Signal: {senal}",
+        f"Projected Margin: {margen} | Net Differential (Home vs. Away): {dif_net} | Estimated Total: {tot_est}",
+        "",
+        "1. TEAM HISTORY & STATISTICAL PROFILE",
+        fmt_team(vis, vis_info),
+        fmt_team(loc, loc_info),
+        "",
+        "2. QUANTITATIVE REASONING BEHIND THE PROJECTION",
+        f"- Venue & Net Efficiency Balance: {contexto_sede_en}",
+        f"- Pace & Combined Scoring: Cross-referencing offensive and defensive averages projects {tot_est} total points.",
+        f"- Calibration & Variance Note: {justificacion_en}",
+    ]
+    if nota_chk:
+        lines.extend(["", "3. PRE-GAME VERIFICATION", f"- {nota_chk}"])
+    lines.extend(["", "Source: https://sabermetriaia.streamlit.app/"])
+    return "\n".join(lines)
 
 
 # --- CARGA DE DATOS ---
@@ -207,6 +337,8 @@ st.markdown(
 # --- KPIs PRINCIPALES (4 TARJETAS LIMPIAS) ---
 cart_activa = nba_cart if deporte == "NBA" else nfl_cart
 ap_activa = nba_ap if deporte == "NBA" else nfl_ap
+clf_activa = nba_clf if deporte == "NBA" else nfl_clf
+chk_activa = nba_chk if deporte == "NBA" else nfl_chk
 juegos_hoy = len(cart_activa)
 top_conf = f"{float(cart_activa['confianza'].max()):.1f}%" if not cart_activa.empty and "confianza" in cart_activa.columns else "—"
 
@@ -244,7 +376,7 @@ for idx, (key, label) in enumerate(secciones):
 st.markdown("---")
 sec = st.session_state.seccion_activa
 
-# --- SECCIÓN 1: CARTELERA DE HOY + CHECKLIST ---
+# --- SECCIÓN 1: CARTELERA DE HOY + ANÁLISIS PROFUNDO EXPORTABLE ---
 if sec == "cartelera":
     st.subheader(f"Cartelera de Hoy — {deporte}" if es else f"Today's Slate — {deporte}")
     if cart_activa.empty:
@@ -254,7 +386,8 @@ if sec == "cartelera":
             else "No games scheduled today for this league. Check USA Lines & Totals or Standings."
         )
     else:
-        for _, row in cart_activa.iterrows():
+        expedientes_jornada = []
+        for idx_g, row in cart_activa.iterrows():
             hora = row.get("hora", "—")
             vis = row.get("equipo1", "")
             loc = row.get("equipo2", "")
@@ -284,7 +417,42 @@ if sec == "cartelera":
                 unsafe_allow_html=True,
             )
 
-        chk_activa = nba_chk if deporte == "NBA" else nfl_chk
+            reporte_txt = build_reasoning_report(row, clf_activa, chk_activa, deporte, es)
+            expedientes_jornada.append(reporte_txt)
+
+            exp_label = (
+                f"Ver análisis completo del razonamiento y exportar: {vis} @ {loc}"
+                if es
+                else f"View full reasoning breakdown & export: {vis} at {loc}"
+            )
+            with st.expander(exp_label, expanded=(idx_g == 0)):
+                st.markdown(
+                    f'<div class="dossier-box"><pre style="white-space:pre-wrap; font-family:inherit; margin:0; color:#f1f5f9;">{reporte_txt}</pre></div>',
+                    unsafe_allow_html=True,
+                )
+                slug = f"{vis}_{loc}".lower().replace(" ", "_")
+                st.download_button(
+                    label="Descargar expediente del partido (.txt)" if es else "Download matchup dossier (.txt)",
+                    data=reporte_txt.encode("utf-8"),
+                    file_name=f"analisis_{deporte.lower()}_{slug}.txt",
+                    mime="text/plain",
+                    key=f"dl_game_{idx_g}_{deporte}",
+                )
+
+        if len(expedientes_jornada) > 1:
+            paquete_completo = ("\n\n" + "=" * 60 + "\n\n").join(expedientes_jornada)
+            st.download_button(
+                label=(
+                    f"Descargar todos los análisis de la jornada {deporte} (.txt)"
+                    if es
+                    else f"Download full {deporte} slate dossiers (.txt)"
+                ),
+                data=paquete_completo.encode("utf-8"),
+                file_name=f"jornada_completa_{deporte.lower()}.txt",
+                mime="text/plain",
+                key=f"dl_all_{deporte}",
+            )
+
         if not chk_activa.empty:
             st.markdown("#### " + ("Verificación Previa al Inicio" if es else "Pre-Game Verification"))
             st.dataframe(chk_activa, use_container_width=True, hide_index=True)
@@ -335,13 +503,12 @@ elif sec == "apuestas_usa":
 # --- SECCIÓN 3: CLASIFICACIONES ---
 elif sec == "clasificaciones":
     st.subheader(f"Clasificaciones — {deporte}" if es else f"Standings — {deporte}")
-    clf_df = nba_clf if deporte == "NBA" else nfl_clf
-    if clf_df.empty:
+    if clf_activa.empty:
         st.info("Clasificación no disponible." if es else "Standings not available.")
     else:
-        confs = sorted(clf_df["conferencia"].dropna().unique().tolist())
+        confs = sorted(clf_activa["conferencia"].dropna().unique().tolist())
         conf_sel = st.selectbox("Conferencia" if es else "Conference", confs)
-        vista_df = clf_df[clf_df["conferencia"] == conf_sel].sort_values("pos")
+        vista_df = clf_activa[clf_activa["conferencia"] == conf_sel].sort_values("pos")
         st.dataframe(vista_df, use_container_width=True, hide_index=True)
 
 # --- SECCIÓN 4: HISTORIAL AUDITADO ---
