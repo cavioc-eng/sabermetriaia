@@ -9,26 +9,26 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-# --- ESTILOS EJECUTIVOS OSCUROS + DORADO METÁLICO ---
+# --- ESTILOS EJECUTIVOS OSCUROS + DORADO METÁLICO CON BOTONES DE SECCIÓN CLAROS ---
 st.markdown(
     """
     <style>
         .stApp {
             background: radial-gradient(circle at top, #10203a 0%, #070d18 65%);
-            color: #f3f5f8;
+            color: #f8fafc;
         }
         .hero-box {
-            background: linear-gradient(135deg, rgba(19, 36, 64, 0.92), rgba(10, 18, 32, 0.96));
-            border: 1px solid rgba(212, 175, 55, 0.35);
+            background: linear-gradient(135deg, rgba(21, 41, 74, 0.96), rgba(10, 19, 34, 0.98));
+            border: 1px solid rgba(244, 208, 111, 0.45);
             border-radius: 16px;
             padding: 22px 26px;
             margin-bottom: 18px;
         }
         .hero-badge {
             display: inline-block;
-            background: rgba(212, 175, 55, 0.14);
-            color: #f0c95c;
-            border: 1px solid rgba(212, 175, 55, 0.4);
+            background: rgba(244, 208, 111, 0.16);
+            color: #f8dc88;
+            border: 1px solid rgba(244, 208, 111, 0.5);
             padding: 4px 12px;
             border-radius: 999px;
             font-size: 0.78rem;
@@ -37,34 +37,43 @@ st.markdown(
             margin-bottom: 8px;
         }
         .hero-title {
-            font-size: 2rem;
+            font-size: 2.05rem;
             font-weight: 800;
             margin: 0;
             color: #ffffff;
         }
         .hero-sub {
-            color: #b8c4d8;
+            color: #dbe4f0;
             margin: 6px 0 0 0;
             font-size: 0.98rem;
         }
+        .section-banner {
+            color: #f8dc88 !important;
+            font-size: 0.85rem;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-top: 6px;
+            margin-bottom: 8px;
+        }
         .match-card {
-            background: rgba(15, 27, 48, 0.88);
-            border: 1px solid rgba(212, 175, 55, 0.24);
+            background: rgba(16, 30, 54, 0.94);
+            border: 1px solid rgba(244, 208, 111, 0.32);
             border-radius: 14px;
             padding: 16px 18px;
             margin-bottom: 12px;
         }
         .signal-pill {
             display: inline-block;
-            padding: 3px 10px;
+            padding: 4px 11px;
             border-radius: 999px;
-            font-size: 0.76rem;
-            font-weight: 700;
-            background: rgba(212, 175, 55, 0.16);
-            color: #f4d06f;
-            border: 1px solid rgba(212, 175, 55, 0.38);
+            font-size: 0.78rem;
+            font-weight: 800;
+            background: rgba(244, 208, 111, 0.18);
+            color: #ffe082;
+            border: 1px solid rgba(244, 208, 111, 0.5);
         }
-        /* Alto contraste en etiquetas, métricas, pestañas y subtítulos sobre fondo oscuro */
+        /* Forzar alto contraste en todo el árbol de Streamlit */
         [data-testid="stMetricLabel"],
         [data-testid="stMetricLabel"] p,
         .stMarkdown,
@@ -75,32 +84,39 @@ st.markdown(
         .stMarkdown h4,
         [data-testid="stCaptionContainer"],
         .stRadio label,
-        .stSelectbox label {
-            color: #eef2f7 !important;
+        .stSelectbox label,
+        label {
+            color: #f1f5f9 !important;
         }
         [data-testid="stMetricValue"] {
             color: #ffffff !important;
             font-weight: 800 !important;
         }
-        button[data-baseweb="tab"] {
-            color: #d6dfec !important;
+        /* Botones de navegación de secciones bien visibles a simple vista */
+        div.stButton > button {
+            background-color: #162a4a !important;
+            color: #f8fafc !important;
+            border: 1px solid rgba(244, 208, 111, 0.42) !important;
+            border-radius: 10px !important;
             font-weight: 700 !important;
-            font-size: 0.98rem !important;
+            padding: 0.55rem 0.75rem !important;
+            width: 100% !important;
         }
-        button[data-baseweb="tab"][aria-selected="true"] {
-            color: #f4d06f !important;
-            border-bottom-color: #f4d06f !important;
+        div.stButton > button:hover {
+            background-color: #213e6b !important;
+            border-color: #f4d06f !important;
+            color: #ffffff !important;
         }
         [data-baseweb="select"] > div {
-            background-color: #132238 !important;
+            background-color: #162a4a !important;
             color: #ffffff !important;
-            border-color: rgba(212, 175, 55, 0.45) !important;
+            border-color: rgba(244, 208, 111, 0.5) !important;
         }
         .footer-clean {
             margin-top: 28px;
             padding-top: 14px;
-            border-top: 1px solid rgba(212, 175, 55, 0.28);
-            color: #d6dfec;
+            border-top: 1px solid rgba(244, 208, 111, 0.3);
+            color: #e2e8f0;
             font-size: 0.88rem;
             text-align: center;
         }
@@ -134,6 +150,8 @@ nba_hist = load_csv_safe("historial_efectividad.csv")
 nfl_hist = load_csv_safe("nfl_historial_efectividad.csv")
 nba_cart = load_csv_safe("cartelera_juegos.csv")
 nfl_cart = load_csv_safe("nfl_cartelera_juegos.csv")
+nba_ap = load_csv_safe("apuestas_usa.csv")
+nfl_ap = load_csv_safe("nfl_apuestas_usa.csv")
 nba_chk = load_csv_safe("checklist_ultimo_minuto.csv")
 nfl_chk = load_csv_safe("nfl_checklist_ultimo_minuto.csv")
 nba_clf = load_csv_safe("clasificacion_nba.csv")
@@ -143,6 +161,9 @@ nfl_news = load_csv_safe("nfl_noticias_analisis.csv")
 
 nba_a, nba_j, nba_pct = compute_record(nba_hist)
 nfl_a, nfl_j, nfl_pct = compute_record(nfl_hist)
+
+if "seccion_activa" not in st.session_state:
+    st.session_state.seccion_activa = "cartelera"
 
 # --- CONTROLES SUPERIORES COMPACTOS ---
 top_c1, top_c2, top_c3 = st.columns([2, 2, 2])
@@ -164,11 +185,11 @@ with top_c3:
 
 es = idioma.startswith("Español")
 marca = "SABERMETRÍA IA" if es else "WINOMETRY AI"
-badge_txt = "MODELO SABERMÉTRICO AUDITADO • DIFERENCIAL NETO" if es else "AUDITED QUANTITATIVE MODEL • NET RATING"
+badge_txt = "MODELO SABERMÉTRICO • MÉTRICAS DE RENDIMIENTO Y PROYECCIONES" if es else "QUANTITATIVE MODEL • PERFORMANCE METRICS & PROJECTIONS"
 sub_txt = (
-    "Analítica cuantitativa, eficiencia neta y seguimiento estadístico sin lenguaje de apuestas."
+    "Analítica deportiva, diferenciales netos, líneas de referencia y seguimiento auditado."
     if es
-    else "Quantitative sports analytics, net efficiency, and audited records without betting language."
+    else "Sports analytics, net differentials, reference lines, and audited tracking."
 )
 
 # --- PORTADA EJECUTIVA ---
@@ -185,6 +206,7 @@ st.markdown(
 
 # --- KPIs PRINCIPALES (4 TARJETAS LIMPIAS) ---
 cart_activa = nba_cart if deporte == "NBA" else nfl_cart
+ap_activa = nba_ap if deporte == "NBA" else nfl_ap
 juegos_hoy = len(cart_activa)
 top_conf = f"{float(cart_activa['confianza'].max()):.1f}%" if not cart_activa.empty and "confianza" in cart_activa.columns else "—"
 
@@ -198,24 +220,38 @@ with k3:
 with k4:
     st.metric("Señal Máxima Hoy" if es else "Top Signal Today", top_conf)
 
+# --- BARRA DE SECCIONES VISIBLES A SIMPLE VISTA ---
+st.markdown(
+    f'<div class="section-banner">{"SECCIONES DE LA APLICACIÓN" if es else "APPLICATION SECTIONS"}</div>',
+    unsafe_allow_html=True,
+)
+
+secciones = [
+    ("cartelera", "Cartelera de Hoy" if es else "Today's Slate"),
+    ("apuestas_usa", "Apuestas USA" if es else "USA Lines & Totals"),
+    ("clasificaciones", "Clasificaciones" if es else "Standings"),
+    ("historial", "Historial Auditado" if es else "Audited History"),
+    ("boletin", "Boletín y Notas" if es else "Briefing & Notes"),
+]
+
+nav_cols = st.columns(len(secciones))
+for idx, (key, label) in enumerate(secciones):
+    with nav_cols[idx]:
+        activo_prefix = "▶ " if st.session_state.seccion_activa == key else ""
+        if st.button(f"{activo_prefix}{label}", key=f"btn_{key}"):
+            st.session_state.seccion_activa = key
+
 st.markdown("---")
+sec = st.session_state.seccion_activa
 
-# --- NAVEGACIÓN PRINCIPAL EN PESTAÑAS ---
-tab_hoy, tab_clf, tab_hist, tab_bol = st.tabs([
-    "Cartelera de Hoy" if es else "Today's Slate",
-    "Clasificaciones" if es else "Standings",
-    "Historial Auditado" if es else "Audited History",
-    "Boletín y Notas" if es else "Briefing & Notes",
-])
-
-# --- PESTAÑA 1: CARTELERA DEL DÍA + CHECKLIST ---
-with tab_hoy:
-    st.subheader(f"Lecturas del Modelo — {deporte}" if es else f"Model Readings — {deporte}")
+# --- SECCIÓN 1: CARTELERA DE HOY + CHECKLIST ---
+if sec == "cartelera":
+    st.subheader(f"Cartelera de Hoy — {deporte}" if es else f"Today's Slate — {deporte}")
     if cart_activa.empty:
         st.info(
-            "No hay partidos programados hoy en esta liga. Revisa las próximas jornadas o la pestaña de Clasificaciones."
+            "No hay partidos programados hoy en esta liga. Revisa la sección de Apuestas USA o Clasificaciones."
             if es
-            else "No games scheduled today for this league. Check upcoming slates or the Standings tab."
+            else "No games scheduled today for this league. Check USA Lines & Totals or Standings."
         )
     else:
         for _, row in cart_activa.iterrows():
@@ -238,7 +274,7 @@ with tab_hoy:
                     <p style="margin:8px 0 4px 0; font-size:1.05rem;">
                         <strong>{"Lectura del modelo" if es else "Model lean"}:</strong> {gan}
                     </p>
-                    <p style="margin:0; color:#b8c4d8; font-size:0.88rem;">
+                    <p style="margin:0; color:#e2e8f0; font-size:0.9rem;">
                         {"Diferencia neta (Local vs. Visitante)" if es else "Net differential (Home vs. Away)"}: <strong>{dif_net}</strong>
                         &nbsp;|&nbsp;
                         {"Total proyectado" if es else "Projected total"}: <strong>{tot_est}</strong>
@@ -253,8 +289,52 @@ with tab_hoy:
             st.markdown("#### " + ("Verificación Previa al Inicio" if es else "Pre-Game Verification"))
             st.dataframe(chk_activa, use_container_width=True, hide_index=True)
 
-# --- PESTAÑA 2: CLASIFICACIONES ---
-with tab_clf:
+# --- SECCIÓN 2: APUESTAS USA ---
+elif sec == "apuestas_usa":
+    st.subheader(f"Apuestas USA — {deporte}" if es else f"USA Lines & Totals — {deporte}")
+    if ap_activa.empty:
+        st.info(
+            "No hay líneas de referencia activas hoy para esta liga."
+            if es
+            else "No reference lines active today for this league."
+        )
+    else:
+        for _, row in ap_activa.iterrows():
+            hora = row.get("hora", "—")
+            vis = row.get("equipo1", "")
+            loc = row.get("equipo2", "")
+            gan = row.get("ganador", "—")
+            spread = row.get("spread", "—")
+            tot_ou = row.get("total_ou", "—")
+            rec_ou = row.get("recomendacion_ou", "—")
+            prob = row.get("probabilidad", "—")
+
+            st.markdown(
+                f"""
+                <div class="match-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <strong>{hora} VET &nbsp;|&nbsp; {vis} @ {loc}</strong>
+                        <span class="signal-pill">{"Probabilidad" if es else "Probability"}: {prob}%</span>
+                    </div>
+                    <p style="margin:8px 0 4px 0; font-size:1.02rem;">
+                        <strong>{"Favorito proyectado" if es else "Projected side"}:</strong> {gan}
+                        &nbsp;|&nbsp;
+                        <strong>Spread:</strong> {spread}
+                    </p>
+                    <p style="margin:0; color:#e2e8f0; font-size:0.9rem;">
+                        <strong>Total / O-U:</strong> {tot_ou}
+                        &nbsp;|&nbsp;
+                        <strong>{"Lectura O/U" if es else "O/U lean"}:</strong> {rec_ou}
+                    </p>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+        st.dataframe(ap_activa, use_container_width=True, hide_index=True)
+
+# --- SECCIÓN 3: CLASIFICACIONES ---
+elif sec == "clasificaciones":
+    st.subheader(f"Clasificaciones — {deporte}" if es else f"Standings — {deporte}")
     clf_df = nba_clf if deporte == "NBA" else nfl_clf
     if clf_df.empty:
         st.info("Clasificación no disponible." if es else "Standings not available.")
@@ -264,8 +344,9 @@ with tab_clf:
         vista_df = clf_df[clf_df["conferencia"] == conf_sel].sort_values("pos")
         st.dataframe(vista_df, use_container_width=True, hide_index=True)
 
-# --- PESTAÑA 3: HISTORIAL AUDITADO ---
-with tab_hist:
+# --- SECCIÓN 4: HISTORIAL AUDITADO ---
+elif sec == "historial":
+    st.subheader(f"Historial Auditado — {deporte}" if es else f"Audited History — {deporte}")
     hist_df = nba_hist if deporte == "NBA" else nfl_hist
     if hist_df.empty:
         st.info("Historial no disponible." if es else "History not available.")
@@ -275,8 +356,9 @@ with tab_hist:
         chart_df = hist_df.set_index("fecha")[["efectividad"]]
         st.line_chart(chart_df, height=240)
 
-# --- PESTAÑA 4: BOLETÍN Y NOTAS ---
-with tab_bol:
+# --- SECCIÓN 5: BOLETÍN Y NOTAS ---
+elif sec == "boletin":
+    st.subheader(f"Boletín y Notas — {deporte}" if es else f"Briefing & Notes — {deporte}")
     news_df = nba_news if deporte == "NBA" else nfl_news
     if news_df.empty:
         st.info("Sin boletín publicado hoy." if es else "No briefing published today.")
