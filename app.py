@@ -185,11 +185,7 @@ def build_reasoning_report(row: pd.Series, clf_df: pd.DataFrame, chk_df: pd.Data
 
     def fmt_team(name: str, info: dict) -> str:
         if not info:
-            return (
-                f"- {name}: Sin registro detallado en la tabla actual."
-                if es
-                else f"- {name}: Detailed standings record unavailable."
-            )
+            return f"- {name}: Sin registro detallado en la tabla actual." if es else f"- {name}: Detailed standings record unavailable."
         conf_t = info.get("conferencia", "—")
         pos_t = info.get("pos", "—")
         g_t = info.get("g", "—")
@@ -225,7 +221,7 @@ def build_reasoning_report(row: pd.Series, clf_df: pd.DataFrame, chk_df: pd.Data
             else f"La señal es {senal}, respaldada por una brecha clara en eficiencia neta y consistencia de resultados recientes."
         )
         lines = [
-            f"EXPEDIENTE ANALÍTICO — SABERMETRÍA IA ({deporte})",
+            f"EXPEDIENTE ANALÍTICO — {'SABERMETRÍA IA'} ({deporte})",
             f"Partido: {vis} @ {loc} | Hora: {hora} VET",
             f"Proyección del Modelo: {gan} | Confianza: {conf}% | Señal: {senal}",
             f"Margen Proyectado: {margen} | Diferencia Neta (Local vs. Visitante): {dif_net} | Total Estimado: {tot_est}",
@@ -288,6 +284,8 @@ nba_clf = load_csv_safe("clasificacion_nba.csv")
 nfl_clf = load_csv_safe("clasificacion_nfl.csv")
 nba_news = load_csv_safe("noticias_analisis.csv")
 nfl_news = load_csv_safe("nfl_noticias_analisis.csv")
+nba_fig = load_csv_safe("jugadores_destacados.csv")
+nfl_fig = load_csv_safe("nfl_jugadores_destacados.csv")
 
 nba_a, nba_j, nba_pct = compute_record(nba_hist)
 nfl_a, nfl_j, nfl_pct = compute_record(nfl_hist)
@@ -360,6 +358,7 @@ st.markdown(
 
 secciones = [
     ("cartelera", "Cartelera de Hoy" if es else "Today's Slate"),
+    ("figuras", "Figuras Clave" if es else "Key Players"),
     ("apuestas_usa", "Apuestas USA" if es else "USA Lines & Totals"),
     ("clasificaciones", "Clasificaciones" if es else "Standings"),
     ("historial", "Historial Auditado" if es else "Audited History"),
@@ -426,10 +425,7 @@ if sec == "cartelera":
                 else f"View full reasoning breakdown & export: {vis} at {loc}"
             )
             with st.expander(exp_label, expanded=(idx_g == 0)):
-                st.markdown(
-                    f'<div class="dossier-box"><pre style="white-space:pre-wrap; font-family:inherit; margin:0; color:#f1f5f9;">{reporte_txt}</pre></div>',
-                    unsafe_allow_html=True,
-                )
+                st.markdown(f'<div class="dossier-box"><pre style="white-space:pre-wrap; font-family:inherit; margin:0; color:#f1f5f9;">{reporte_txt}</pre></div>', unsafe_allow_html=True)
                 slug = f"{vis}_{loc}".lower().replace(" ", "_")
                 st.download_button(
                     label="Descargar expediente del partido (.txt)" if es else "Download matchup dossier (.txt)",
@@ -440,13 +436,9 @@ if sec == "cartelera":
                 )
 
         if len(expedientes_jornada) > 1:
-            paquete_completo = ("\n\n" + "=" * 60 + "\n\n").join(expedientes_jornada)
+            paquete_completo = "\n\n" + ("=" * 60) + "\n\n" + "\n\n".join(expedientes_jornada)
             st.download_button(
-                label=(
-                    f"Descargar todos los análisis de la jornada {deporte} (.txt)"
-                    if es
-                    else f"Download full {deporte} slate dossiers (.txt)"
-                ),
+                label=f"Descargar todos los análisis de la jornada {deporte} (.txt)" if es else f"Download full {deporte} slate dossiers (.txt)",
                 data=paquete_completo.encode("utf-8"),
                 file_name=f"jornada_completa_{deporte.lower()}.txt",
                 mime="text/plain",
@@ -456,6 +448,90 @@ if sec == "cartelera":
         if not chk_activa.empty:
             st.markdown("#### " + ("Verificación Previa al Inicio" if es else "Pre-Game Verification"))
             st.dataframe(chk_activa, use_container_width=True, hide_index=True)
+
+# --- SECCIÓN: FIGURAS CLAVE (TOP 5 POR DEFECTO / EXPANDIBLE A TOP 10) ---
+elif sec == "figuras":
+    st.subheader(f"Figuras Clave — {deporte}" if es else f"Key Players — {deporte}")
+    fig_df = nba_fig if deporte == "NBA" else nfl_fig
+    if fig_df.empty:
+        st.info(
+            "No hay fichas de jugadores cargadas hoy para esta liga."
+            if es
+            else "No player profiles loaded today for this league."
+        )
+    else:
+        f_c1, f_c2 = st.columns([2, 2])
+        with f_c1:
+            top_n = st.radio(
+                "Alcance del ranking" if es else "Ranking scope",
+                ["Top 5", "Top 10"],
+                horizontal=True,
+                key=f"top_n_{deporte}",
+            )
+        with f_c2:
+            solo_hoy = st.checkbox(
+                "Solo jugadores en cartelera de hoy" if es else "Only players in today's slate",
+                value=False,
+                key=f"solo_hoy_{deporte}",
+            )
+
+        df_view = fig_df.sort_values("rank").copy()
+        if solo_hoy and "en_cartelera_hoy" in df_view.columns:
+            df_view = df_view[df_view["en_cartelera_hoy"].astype(str).str.lower().isin(["sí", "si", "yes", "true", "1"])]
+
+        limite = 5 if top_n == "Top 5" else 10
+        df_view = df_view.head(limite)
+
+        if df_view.empty:
+            st.info(
+                "No hay figuras en la cartelera de hoy con el filtro seleccionado."
+                if es
+                else "No featured players match today's slate filter."
+            )
+        else:
+            resumen_txt = []
+            for _, p_row in df_view.iterrows():
+                rk = p_row.get("rank", "—")
+                nom = p_row.get("jugador", "")
+                eq = p_row.get("equipo", "")
+                rol = p_row.get("rol", "")
+                dato = p_row.get("dato_clave", "")
+                nota = p_row.get("hazana_nota", "")
+                imp = p_row.get("impacto_juego", "")
+                hoy_tag = " • HOY" if str(p_row.get("en_cartelera_hoy", "")).lower() in ["sí", "si", "yes", "true", "1"] else ""
+
+                st.markdown(
+                    f"""
+                    <div class="match-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <strong>#{rk} &nbsp;|&nbsp; {nom} ({eq} — {rol})</strong>
+                            <span class="signal-pill">{dato}{hoy_tag}</span>
+                        </div>
+                        <p style="margin:8px 0 4px 0; font-size:0.96rem;">
+                            {nota}
+                        </p>
+                        <p style="margin:0; color:#e2e8f0; font-size:0.88rem;">
+                            <strong>{"Impacto en el juego" if es else "Game impact"}:</strong> {imp}
+                        </p>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+                resumen_txt.append(f"#{rk} {nom} ({eq}, {rol}) | {dato} | {nota} | Impacto: {imp}")
+
+            export_fig = "\n".join([
+                f"{'FIGURAS CLAVE' if es else 'KEY PLAYERS'} ({deporte} - {top_n})",
+                "Fuente: https://sabermetriaia.streamlit.app/",
+                "",
+                *resumen_txt,
+            ])
+            st.download_button(
+                label=f"Exportar {top_n} de figuras ({deporte}) (.txt)" if es else f"Export {top_n} key players ({deporte}) (.txt)",
+                data=export_fig.encode("utf-8"),
+                file_name=f"figuras_{deporte.lower()}_{top_n.lower().replace(' ', '')}.txt",
+                mime="text/plain",
+                key=f"dl_fig_{deporte}_{top_n}_{solo_hoy}",
+            )
 
 # --- SECCIÓN 2: APUESTAS USA ---
 elif sec == "apuestas_usa":
