@@ -156,6 +156,26 @@ def compute_record(df: pd.DataFrame):
     return a, j, pct
 
 
+def compute_prev_day_record(df: pd.DataFrame):
+    if df.empty or "juegos" not in df.columns or "aciertos" not in df.columns:
+        return 0, 0, 0.0, "—"
+    df_sorted = df.copy()
+    if "fecha" in df_sorted.columns:
+        df_sorted = df_sorted.sort_values("fecha", ascending=True).reset_index(drop=True)
+    last_row = df_sorted.iloc[-1]
+    j = int(last_row.get("juegos", 0) or 0)
+    a = int(last_row.get("aciertos", 0) or 0)
+    if "efectividad" in last_row and pd.notna(last_row["efectividad"]):
+        try:
+            pct = round(float(last_row["efectividad"]), 1)
+        except Exception:
+            pct = round((a / j) * 100, 1) if j > 0 else 0.0
+    else:
+        pct = round((a / j) * 100, 1) if j > 0 else 0.0
+    fecha_str = str(last_row.get("fecha", "—"))
+    return a, j, pct, fecha_str
+
+
 def build_reasoning_report(row: pd.Series, clf_df: pd.DataFrame, chk_df: pd.DataFrame, deporte: str, es: bool) -> str:
     hora = str(row.get("hora", "—"))
     vis = str(row.get("equipo1", ""))
@@ -340,11 +360,25 @@ chk_activa = nba_chk if deporte == "NBA" else nfl_chk
 juegos_hoy = len(cart_activa)
 top_conf = f"{float(cart_activa['confianza'].max()):.1f}%" if not cart_activa.empty and "confianza" in cart_activa.columns else "—"
 
+hist_activa = nba_hist if deporte == "NBA" else nfl_hist
+act_a, act_j, act_pct = (nba_a, nba_j, nba_pct) if deporte == "NBA" else (nfl_a, nfl_j, nfl_pct)
+prev_a, prev_j, prev_pct, prev_fecha = compute_prev_day_record(hist_activa)
+prev_label_main = f"{prev_a}/{prev_j} ({prev_pct}%)" if prev_j > 0 else "—"
+prev_delta_txt = f"{prev_fecha}" if prev_fecha and prev_fecha != "—" else ("Jornada ant." if es else "Prev. slate")
+
 k1, k2, k3, k4 = st.columns(4)
 with k1:
-    st.metric("Acumulado NBA" if es else "NBA Record", f"{nba_a}/{nba_j}", f"{nba_pct}%")
+    st.metric(
+        f"Efect. Acumulada ({deporte})" if es else f"Cum. Accuracy ({deporte})",
+        f"{act_pct}%" if act_j > 0 else "—",
+        f"{act_a}/{act_j}" if act_j > 0 else ("NBA " + f"{nba_pct}%" if deporte == "NBA" else "NFL " + f"{nfl_pct}%"),
+    )
 with k2:
-    st.metric("Acumulado NFL" if es else "NFL Record", f"{nfl_a}/{nfl_j}", f"{nfl_pct}%")
+    st.metric(
+        f"Jornada Anterior ({deporte})" if es else f"Previous Slate ({deporte})",
+        prev_label_main,
+        prev_delta_txt,
+    )
 with k3:
     st.metric(f"Juegos Hoy ({deporte})" if es else f"{deporte} Slate Today", str(juegos_hoy))
 with k4:
