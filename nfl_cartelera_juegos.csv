@@ -1,1 +1,13 @@
 hora,equipo1,equipo2,ganador,margen_proyectado,confianza,nivel_senal,diferencia_neta,total_estimado
+13:00,Atlanta Falcons,Detroit Lions,Detroit Lions,12.3,68.2,FUERTE,10.3,47.9
+13:00,Chicago Bears,Jacksonville Jaguars,Jacksonville Jaguars,4.5,57.3,MODERADA,2.5,47.2
+13:00,Cleveland Browns,Cincinnati Bengals,Cincinnati Bengals,13.3,69.0,FUERTE,11.3,46.4
+13:00,New Orleans Saints,Green Bay Packers,Green Bay Packers,14.2,69.0,FUERTE,12.2,43.7
+13:00,New York Giants,San Francisco 49ers,San Francisco 49ers,19.3,69.0,FUERTE,17.3,46.6
+13:00,Tampa Bay Buccaneers,Los Angeles Chargers,Los Angeles Chargers,2.5,54.5,AJUSTADA,0.5,43.9
+13:00,Tennessee Titans,Washington Commanders,Washington Commanders,11.2,66.7,FUERTE,9.2,44.6
+16:05,Arizona Cardinals,Philadelphia Eagles,Philadelphia Eagles,9.0,63.6,FUERTE,7.0,45.5
+16:05,Denver Broncos,Miami Dolphins,Miami Dolphins,0.3,51.4,AJUSTADA,-1.7,43.5
+16:25,Minnesota Vikings,Carolina Panthers,Minnesota Vikings,-11.6,67.2,FUERTE,-13.6,41.1
+16:25,New England Patriots,Buffalo Bills,Buffalo Bills,17.4,69.0,FUERTE,15.4,46.0
+20:20,Pittsburgh Steelers,Houston Texans,Pittsburgh Steelers,-0.1,51.2,AJUSTADA,-2.1,43.2

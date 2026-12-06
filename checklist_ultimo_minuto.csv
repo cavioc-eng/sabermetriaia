@@ -1,3 +1,8 @@
 hora,partido,lectura_modelo,probabilidad,nivel_senal,estado_verificacion
-20:30,Boston Celtics @ Detroit Pistons (Cuartos de Final NBA Cup),Boston Celtics (-2.5),54.8%,AJUSTADA,"Verificar quintetos, bajas y rotación eliminatoria de NBA Cup antes del salto"
-23:00,Memphis Grizzlies @ Portland Trail Blazers (Cuartos de Final NBA Cup),Portland Trail Blazers (-1.5),51.9%,AJUSTADA,"Verificar quintetos, bajas y rotación eliminatoria de NBA Cup antes del salto"
+15:30,Houston Rockets @ Phoenix Suns,Houston Rockets (-8.9),63.4%,FUERTE,"Verificar quintetos iniciales, reporte de lesiones y descanso de jornada dominical"
+17:00,Utah Jazz @ Milwaukee Bucks,Utah Jazz (-0.5),51.2%,AJUSTADA,"Verificar quintetos iniciales, reporte de lesiones y descanso de jornada dominical"
+18:00,Cleveland Cavaliers @ Orlando Magic,Cleveland Cavaliers (-0.5),51.2%,AJUSTADA,"Verificar quintetos iniciales, reporte de lesiones y descanso de jornada dominical"
+18:00,New York Knicks @ Washington Wizards,New York Knicks (-8.3),62.5%,FUERTE,"Verificar quintetos iniciales, reporte de lesiones y descanso de jornada dominical"
+19:00,Minnesota Timberwolves @ Los Angeles Clippers,Minnesota Timberwolves (-13.9),68.5%,FUERTE,"Verificar quintetos iniciales, reporte de lesiones y descanso de jornada dominical"
+19:00,Oklahoma City Thunder @ Los Angeles Lakers,Los Angeles Lakers (5.5),58.5%,MODERADA,"Verificar quintetos iniciales, reporte de lesiones y descanso de jornada dominical"
+21:00,Denver Nuggets @ Sacramento Kings,Denver Nuggets (-10.4),65.6%,FUERTE,"Verificar quintetos iniciales, reporte de lesiones y descanso de jornada dominical"

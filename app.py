@@ -147,6 +147,18 @@ def load_csv_safe(filename: str) -> pd.DataFrame:
     return pd.DataFrame()
 
 
+@st.cache_resource
+def get_session_counter():
+    return {"total_sesiones": 0}
+
+
+def registrar_y_obtener_visitas() -> int:
+    counter = get_session_counter()
+    if "visita_registrada_sabermetria" not in st.session_state:
+        counter["total_sesiones"] += 1
+        st.session_state["visita_registrada_sabermetria"] = True
+    return int(counter["total_sesiones"])
+
 def compute_record(df: pd.DataFrame):
     if df.empty or "juegos" not in df.columns or "aciertos" not in df.columns:
         return 0, 0, 0.0
@@ -366,6 +378,7 @@ prev_a, prev_j, prev_pct, prev_fecha = compute_prev_day_record(hist_activa)
 prev_label_main = f"{prev_a}/{prev_j} ({prev_pct}%)" if prev_j > 0 else "—"
 prev_delta_txt = f"{prev_fecha}" if prev_fecha and prev_fecha != "—" else ("Jornada ant." if es else "Prev. slate")
 
+visitas_activas = registrar_y_obtener_visitas()
 k1, k2, k3, k4 = st.columns(4)
 with k1:
     st.metric(
@@ -383,6 +396,21 @@ with k3:
     st.metric(f"Juegos Hoy ({deporte})" if es else f"{deporte} Slate Today", str(juegos_hoy))
 with k4:
     st.metric("Señal Máxima Hoy" if es else "Top Signal Today", top_conf)
+
+# --- CONTADOR DE VISITAS / SESIONES EN LA APLICACIÓN ---
+v_c1, v_c2 = st.columns([1, 3])
+with v_c1:
+    st.metric(
+        "Visitas en Sesión" if es else "App Visits (Active)",
+        str(visitas_activas),
+        "Experimento sin video" if es else "No-video test",
+    )
+with v_c2:
+    st.caption(
+        "Conteo único por sesión activa en el contenedor actual para medir el tráfico directo hacia la app durante la pausa de videos en TikTok."
+        if es
+        else "Unique session counter within the active container to measure direct app traffic while pausing TikTok video posts."
+    )
 
 # --- BARRA DE SECCIONES VISIBLES A SIMPLE VISTA ---
 st.markdown(
