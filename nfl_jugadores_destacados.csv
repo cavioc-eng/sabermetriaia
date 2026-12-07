@@ -1,11 +1,11 @@
 rank,jugador,equipo,rol,dato_clave,hazana_nota,impacto_juego,en_cartelera_hoy
-1,Josh Allen,Buffalo Bills,QB,10-2 RÉCORD • +11.1 DIF. NETA,Lidera a Buffalo (10-2) en la jornada dominical de hoy ante New England Patriots.,Marca diferencia en terceras oportunidades y zona roja.,Sí
-2,Brock Purdy,San Francisco 49ers,QB,10-2 RÉCORD • +10.2 DIF. NETA,Dirige a San Francisco (10-2) con 30.5 pts/j en el duelo de hoy frente a New York Giants.,Sostiene alta eficiencia por serie ofensiva.,Sí
-3,Jared Goff,Detroit Lions,QB,10-2 RÉCORD • +9.8 DIF. NETA,"Impulsa a Detroit (10-2, 30.2 pts/j) en la cartelera dominical ante Atlanta Falcons.",Controla ritmo y castiga coberturas zonales.,Sí
-4,Caleb Williams,Chicago Bears,QB,10-2 RÉCORD • RACHA 5/5 G,Guía a Chicago (10-2) en visita dominical a Jacksonville Jaguars.,Aporta movilidad y precisión en pases intermedios.,Sí
-5,Joe Burrow,Cincinnati Bengals,QB,9-3 RÉCORD • 28.8 PTS/J,Eje ofensivo de Cincinnati (9-3) en el cruce de hoy ante Cleveland Browns.,Genera explosividad vertical y volumen anotador.,Sí
-6,Jalen Hurts,Philadelphia Eagles,QB,9-3 RÉCORD • +7.3 DIF. NETA,Conduce a Philadelphia (9-3) hoy frente a Arizona Cardinals.,Combina juego aéreo y amenaza terrestre en corto.,Sí
-7,Jordan Love,Green Bay Packers,QB,8-4 RÉCORD • +5.5 DIF. NETA,Dirige a Green Bay (8-4) en su compromiso dominical ante New Orleans Saints.,Administra posesiones y ataca el pase intermedio.,Sí
-8,Sam Darnold,Minnesota Vikings,QB,8-4 RÉCORD • 17.0 PTS PERM./J,Acompaña a Minnesota (8-4) hoy ante Carolina Panthers.,Protege el balón respaldado por defensa sólida.,Sí
-9,T.J. Watt,Pittsburgh Steelers,OLB,8-4 RÉCORD • 18.8 PTS PERM./J,Referente defensivo de Pittsburgh (8-4) en el choque nocturno ante Houston Texans.,Presiona al mariscal y fuerza pérdidas decisivas.,Sí
-10,C.J. Stroud,Houston Texans,QB,7-5 RÉCORD • +2.7 DIF. NETA,Lidera a Houston (7-5) esta noche frente a Pittsburgh Steelers.,Busca precisión bajo presión y ritmo controlado.,Sí
+1,Josh Allen,Buffalo Bills,QB,10-2 RÉCORD • +11.1 DIF. NETA,Lidera a Buffalo (10-2) en la jornada dominical de hoy ante New England Patriots.,Marca diferencia en terceras oportunidades y zona roja.,No
+2,Brock Purdy,San Francisco 49ers,QB,10-2 RÉCORD • +10.2 DIF. NETA,Dirige a San Francisco (10-2) con 30.5 pts/j en el duelo de hoy frente a New York Giants.,Sostiene alta eficiencia por serie ofensiva.,No
+3,Jared Goff,Detroit Lions,QB,10-2 RÉCORD • +9.8 DIF. NETA,"Impulsa a Detroit (10-2, 30.2 pts/j) en la cartelera dominical ante Atlanta Falcons.",Controla ritmo y castiga coberturas zonales.,No
+4,Caleb Williams,Chicago Bears,QB,10-2 RÉCORD • RACHA 5/5 G,Guía a Chicago (10-2) en visita dominical a Jacksonville Jaguars.,Aporta movilidad y precisión en pases intermedios.,No
+5,Joe Burrow,Cincinnati Bengals,QB,9-3 RÉCORD • 28.8 PTS/J,Eje ofensivo de Cincinnati (9-3) en el cruce de hoy ante Cleveland Browns.,Genera explosividad vertical y volumen anotador.,No
+6,Jalen Hurts,Philadelphia Eagles,QB,9-3 RÉCORD • +7.3 DIF. NETA,Conduce a Philadelphia (9-3) hoy frente a Arizona Cardinals.,Combina juego aéreo y amenaza terrestre en corto.,No
+7,Jordan Love,Green Bay Packers,QB,8-4 RÉCORD • +5.5 DIF. NETA,Dirige a Green Bay (8-4) en su compromiso dominical ante New Orleans Saints.,Administra posesiones y ataca el pase intermedio.,No
+8,Sam Darnold,Minnesota Vikings,QB,8-4 RÉCORD • 17.0 PTS PERM./J,Acompaña a Minnesota (8-4) hoy ante Carolina Panthers.,Protege el balón respaldado por defensa sólida.,No
+9,T.J. Watt,Pittsburgh Steelers,OLB,8-4 RÉCORD • 18.8 PTS PERM./J,Referente defensivo de Pittsburgh (8-4) en el choque nocturno ante Houston Texans.,Presiona al mariscal y fuerza pérdidas decisivas.,No
+10,C.J. Stroud,Houston Texans,QB,7-5 RÉCORD • +2.7 DIF. NETA,Lidera a Houston (7-5) esta noche frente a Pittsburgh Steelers.,Busca precisión bajo presión y ritmo controlado.,No
