@@ -9,8 +9,6 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
-inyectar_ga4_si_configurado()
-
 # --- ESTILOS EJECUTIVOS OSCUROS + DORADO METÁLICO CON BOTONES DE SECCIÓN CLAROS ---
 st.markdown(
     """
@@ -173,6 +171,9 @@ def inyectar_ga4_si_configurado():
             """,
             height=0,
         )
+
+
+inyectar_ga4_si_configurado()
 
 
 def _leer_log_visitas() -> pd.DataFrame:
