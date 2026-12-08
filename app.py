@@ -9,6 +9,8 @@ st.set_page_config(
     initial_sidebar_state="collapsed",
 )
 
+inyectar_ga4_si_configurado()
+
 # --- ESTILOS EJECUTIVOS OSCUROS + DORADO METÁLICO CON BOTONES DE SECCIÓN CLAROS ---
 st.markdown(
     """
@@ -147,17 +149,88 @@ def load_csv_safe(filename: str) -> pd.DataFrame:
     return pd.DataFrame()
 
 
-@st.cache_resource
-def get_session_counter():
-    return {"total_sesiones": 0}
+VISITAS_LOG_FILE = "registro_visitas.csv"
 
 
-def registrar_y_obtener_visitas() -> int:
-    counter = get_session_counter()
+def inyectar_ga4_si_configurado():
+    ga4_id = ""
+    try:
+        ga4_id = str(st.secrets.get("GA4_MEASUREMENT_ID", "")).strip()
+    except Exception:
+        ga4_id = ""
+    if not ga4_id:
+        ga4_id = os.environ.get("GA4_MEASUREMENT_ID", "").strip()
+    if ga4_id.startswith("G-"):
+        st.components.v1.html(
+            f"""
+            <script async src="https://www.googletagmanager.com/gtag/js?id={ga4_id}"></script>
+            <script>
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){{dataLayer.push(arguments);}}
+              gtag('js', new Date());
+              gtag('config', '{ga4_id}');
+            </script>
+            """,
+            height=0,
+        )
+
+
+def _leer_log_visitas() -> pd.DataFrame:
+    cols = ["fecha", "origen", "visitas"]
+    if os.path.exists(VISITAS_LOG_FILE):
+        try:
+            df = pd.read_csv(VISITAS_LOG_FILE)
+            for c in cols:
+                if c not in df.columns:
+                    df[c] = "" if c != "visitas" else 0
+            return df[cols]
+        except Exception:
+            pass
+    return pd.DataFrame(columns=cols)
+
+
+def registrar_y_obtener_visitas() -> dict:
+    hoy_str = pd.Timestamp.now(tz="America/Caracas").strftime("%Y-%m-%d")
+    try:
+        qp = st.query_params
+        utm_src = str(qp.get("utm_source", "")).strip().lower()
+        utm_camp = str(qp.get("utm_campaign", "")).strip().lower()
+    except Exception:
+        utm_src, utm_camp = "", ""
+
+    if utm_src:
+        origen = f"{utm_src}_{utm_camp}" if utm_camp else utm_src
+    else:
+        origen = "directo"
+
+    df = _leer_log_visitas()
     if "visita_registrada_sabermetria" not in st.session_state:
-        counter["total_sesiones"] += 1
+        mask = (df["fecha"].astype(str) == hoy_str) & (df["origen"].astype(str) == origen)
+        if mask.any():
+            df.loc[mask, "visitas"] = pd.to_numeric(df.loc[mask, "visitas"], errors="coerce").fillna(0).astype(int) + 1
+        else:
+            df = pd.concat(
+                [df, pd.DataFrame([{"fecha": hoy_str, "origen": origen, "visitas": 1}])],
+                ignore_index=True,
+            )
+        try:
+            df.to_csv(VISITAS_LOG_FILE, index=False)
+        except Exception:
+            pass
         st.session_state["visita_registrada_sabermetria"] = True
-    return int(counter["total_sesiones"])
+        st.session_state["origen_sesion_sabermetria"] = origen
+
+    df["visitas"] = pd.to_numeric(df["visitas"], errors="coerce").fillna(0).astype(int)
+    total_acum = int(df["visitas"].sum())
+    hoy_total = int(df.loc[df["fecha"].astype(str) == hoy_str, "visitas"].sum())
+    tiktok_total = int(df.loc[df["origen"].astype(str).str.contains("tiktok", na=False), "visitas"].sum())
+    return {
+        "total": total_acum,
+        "hoy": hoy_total,
+        "tiktok": tiktok_total,
+        "origen": st.session_state.get("origen_sesion_sabermetria", origen),
+        "df": df,
+    }
 
 def compute_record(df: pd.DataFrame):
     if df.empty or "juegos" not in df.columns or "aciertos" not in df.columns:
@@ -378,7 +451,7 @@ prev_a, prev_j, prev_pct, prev_fecha = compute_prev_day_record(hist_activa)
 prev_label_main = f"{prev_a}/{prev_j} ({prev_pct}%)" if prev_j > 0 else "—"
 prev_delta_txt = f"{prev_fecha}" if prev_fecha and prev_fecha != "—" else ("Jornada ant." if es else "Prev. slate")
 
-visitas_activas = registrar_y_obtener_visitas()
+stats_visitas = registrar_y_obtener_visitas()
 k1, k2, k3, k4 = st.columns(4)
 with k1:
     st.metric(
@@ -397,19 +470,25 @@ with k3:
 with k4:
     st.metric("Señal Máxima Hoy" if es else "Top Signal Today", top_conf)
 
-# --- CONTADOR DE VISITAS / SESIONES EN LA APLICACIÓN ---
-v_c1, v_c2 = st.columns([1, 3])
+# --- CONTADOR PERSISTENTE DE VISITAS, UTM Y ANALÍTICA ---
+v_c1, v_c2, v_c3 = st.columns([1, 1, 2])
 with v_c1:
     st.metric(
-        "Visitas en Sesión" if es else "App Visits (Active)",
-        str(visitas_activas),
-        "Experimento sin video" if es else "No-video test",
+        "Visitas Hoy" if es else "Visits Today",
+        str(stats_visitas["hoy"]),
+        f"Origen: {stats_visitas['origen']}" if es else f"Source: {stats_visitas['origen']}",
     )
 with v_c2:
+    st.metric(
+        "Acumulado Registrado" if es else "Logged Total",
+        str(stats_visitas["total"]),
+        f"TikTok UTM: {stats_visitas['tiktok']}",
+    )
+with v_c3:
     st.caption(
-        "Conteo único por sesión activa en el contenedor actual para medir el tráfico directo hacia la app durante la pausa de videos en TikTok."
+        "Registro persistente por día y origen UTM (?utm_source=tiktok) con soporte listo para Google Analytics 4 (GA4_MEASUREMENT_ID)."
         if es
-        else "Unique session counter within the active container to measure direct app traffic while pausing TikTok video posts."
+        else "Persistent daily & UTM source (?utm_source=tiktok) counter with built-in Google Analytics 4 (GA4_MEASUREMENT_ID) support."
     )
 
 # --- BARRA DE SECCIONES VISIBLES A SIMPLE VISTA ---
