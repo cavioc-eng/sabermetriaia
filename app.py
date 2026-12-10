@@ -82,7 +82,6 @@ st.markdown(
             color: #f1f5f9;
             line-height: 1.55;
         }
-        /* Forzar alto contraste en todo el árbol de Streamlit */
         [data-testid="stMetricLabel"],
         [data-testid="stMetricLabel"] p,
         .stMarkdown,
@@ -94,6 +93,7 @@ st.markdown(
         [data-testid="stCaptionContainer"],
         .stRadio label,
         .stSelectbox label,
+        .stCheckbox label,
         label {
             color: #f1f5f9 !important;
         }
@@ -101,7 +101,6 @@ st.markdown(
             color: #ffffff !important;
             font-weight: 800 !important;
         }
-        /* Botones de navegación y descarga bien visibles a simple vista */
         div.stButton > button,
         div.stDownloadButton > button {
             background-color: #162a4a !important;
@@ -148,16 +147,21 @@ def load_csv_safe(filename: str) -> pd.DataFrame:
 
 
 VISITAS_LOG_FILE = "registro_visitas.csv"
+SOLICITUDES_LOG_FILE = "solicitudes_acceso.csv"
+
+
+def _get_secret_or_env(key: str) -> str:
+    try:
+        val = str(st.secrets.get(key, "")).strip()
+        if val:
+            return val
+    except Exception:
+        pass
+    return os.environ.get(key, "").strip()
 
 
 def inyectar_ga4_si_configurado():
-    ga4_id = ""
-    try:
-        ga4_id = str(st.secrets.get("GA4_MEASUREMENT_ID", "")).strip()
-    except Exception:
-        ga4_id = ""
-    if not ga4_id:
-        ga4_id = os.environ.get("GA4_MEASUREMENT_ID", "").strip()
+    ga4_id = _get_secret_or_env("GA4_MEASUREMENT_ID")
     if ga4_id.startswith("G-"):
         st.components.v1.html(
             f"""
@@ -232,6 +236,45 @@ def registrar_y_obtener_visitas() -> dict:
         "origen": st.session_state.get("origen_sesion_sabermetria", origen),
         "df": df,
     }
+
+
+def _registrar_solicitud_acceso(nombre: str, correo: str, proveedor: str, liga_interes: str, mayor_edad: bool) -> bool:
+    cols = ["fecha_hora", "nombre", "correo", "proveedor", "liga_interes", "mayor_edad_18", "estado"]
+    if os.path.exists(SOLICITUDES_LOG_FILE):
+        try:
+            df = pd.read_csv(SOLICITUDES_LOG_FILE)
+        except Exception:
+            df = pd.DataFrame(columns=cols)
+    else:
+        df = pd.DataFrame(columns=cols)
+
+    nueva_fila = {
+        "fecha_hora": pd.Timestamp.now(tz="America/Caracas").strftime("%Y-%m-%d %H:%M:%S"),
+        "nombre": nombre.strip(),
+        "correo": correo.strip().lower(),
+        "proveedor": proveedor,
+        "liga_interes": liga_interes,
+        "mayor_edad_18": "SI" if mayor_edad else "NO",
+        "estado": "pendiente",
+    }
+    df = pd.concat([df, pd.DataFrame([nueva_fila])], ignore_index=True)
+    try:
+        df.to_csv(SOLICITUDES_LOG_FILE, index=False)
+        return True
+    except Exception:
+        return False
+
+
+def _validar_clave_acceso(clave_ingresada: str) -> bool:
+    clave_limpia = clave_ingresada.strip()
+    if not clave_limpia:
+        return False
+    config_claves = _get_secret_or_env("ACCESO_PRIVADO_CLAVES")
+    if config_claves:
+        claves_validas = [c.strip() for c in config_claves.split(",") if c.strip()]
+        return clave_limpia in claves_validas
+    return False
+
 
 def compute_record(df: pd.DataFrame):
     if df.empty or "juegos" not in df.columns or "aciertos" not in df.columns:
@@ -327,7 +370,7 @@ def build_reasoning_report(row: pd.Series, clf_df: pd.DataFrame, chk_df: pd.Data
             else f"La señal es {senal}, respaldada por una brecha clara en eficiencia neta y consistencia de resultados recientes."
         )
         lines = [
-            f"EXPEDIENTE ANALÍTICO — {'SABERMETRÍA IA'} ({deporte})",
+            f"EXPEDIENTE ANALÍTICO — SABERMETRÍA IA ({deporte})",
             f"Partido: {vis} @ {loc} | Hora: {hora} VET",
             f"Proyección del Modelo: {gan} | Confianza: {conf}% | Señal: {senal}",
             f"Margen Proyectado: {margen} | Diferencia Neta (Local vs. Visitante): {dif_net} | Total Estimado: {tot_est}",
@@ -398,6 +441,10 @@ nfl_a, nfl_j, nfl_pct = compute_record(nfl_hist)
 
 if "seccion_activa" not in st.session_state:
     st.session_state.seccion_activa = "cartelera"
+if "acceso_privado_habilitado" not in st.session_state:
+    st.session_state.acceso_privado_habilitado = False
+if "proveedor_identidad" not in st.session_state:
+    st.session_state.proveedor_identidad = "Cuenta Google"
 
 # --- CONTROLES SUPERIORES COMPACTOS ---
 top_c1, top_c2, top_c3 = st.columns([2, 2, 2])
@@ -421,9 +468,9 @@ es = idioma.startswith("Español")
 marca = "SABERMETRÍA IA" if es else "WINOMETRY AI"
 badge_txt = "MODELO SABERMÉTRICO • MÉTRICAS DE RENDIMIENTO Y PROYECCIONES" if es else "QUANTITATIVE MODEL • PERFORMANCE METRICS & PROJECTIONS"
 sub_txt = (
-    "Analítica deportiva, diferenciales netos, líneas de referencia y seguimiento auditado."
+    "Analítica deportiva, eficiencia estadística, diferenciales netos y seguimiento auditado."
     if es
-    else "Sports analytics, net differentials, reference lines, and audited tracking."
+    else "Sports analytics, statistical efficiency, net differentials, and audited tracking."
 )
 
 # --- PORTADA EJECUTIVA ---
@@ -483,16 +530,16 @@ with v_c2:
     st.metric(
         "Acumulado Registrado" if es else "Logged Total",
         str(stats_visitas["total"]),
-        f"TikTok UTM: {stats_visitas['tiktok']}",
+        f"UTM Total: {stats_visitas['tiktok']}",
     )
 with v_c3:
     st.caption(
-        "Registro persistente por día y origen UTM (?utm_source=tiktok) con soporte listo para Google Analytics 4 (GA4_MEASUREMENT_ID)."
+        "Registro persistente por día y origen UTM con soporte listo para Google Analytics 4 (GA4_MEASUREMENT_ID)."
         if es
-        else "Persistent daily & UTM source (?utm_source=tiktok) counter with built-in Google Analytics 4 (GA4_MEASUREMENT_ID) support."
+        else "Persistent daily & UTM source counter with built-in Google Analytics 4 (GA4_MEASUREMENT_ID) support."
     )
 
-# --- BARRA DE SECCIONES VISIBLES A SIMPLE VISTA ---
+# --- BARRA DE SECCIONES PÚBLICAS (SIN EXPONER MÓDULO PRIVADO) ---
 st.markdown(
     f'<div class="section-banner">{"SECCIONES DE LA APLICACIÓN" if es else "APPLICATION SECTIONS"}</div>',
     unsafe_allow_html=True,
@@ -501,10 +548,10 @@ st.markdown(
 secciones = [
     ("cartelera", "Cartelera de Hoy" if es else "Today's Slate"),
     ("figuras", "Figuras Clave" if es else "Key Players"),
-    ("apuestas_usa", "Apuestas USA" if es else "USA Lines & Totals"),
     ("clasificaciones", "Clasificaciones" if es else "Standings"),
     ("historial", "Historial Auditado" if es else "Audited History"),
     ("boletin", "Boletín y Notas" if es else "Briefing & Notes"),
+    ("acceso_privado", "Acceso Privado" if es else "Private Access"),
 ]
 
 nav_cols = st.columns(len(secciones))
@@ -522,9 +569,9 @@ if sec == "cartelera":
     st.subheader(f"Cartelera de Hoy — {deporte}" if es else f"Today's Slate — {deporte}")
     if cart_activa.empty:
         st.info(
-            "No hay partidos programados hoy en esta liga. Revisa la sección de Apuestas USA o Clasificaciones."
+            "No hay partidos programados hoy en esta liga. Revisa Clasificaciones o Historial Auditado."
             if es
-            else "No games scheduled today for this league. Check USA Lines & Totals or Standings."
+            else "No games scheduled today for this league. Check Standings or Audited History."
         )
     else:
         expedientes_jornada = []
@@ -675,49 +722,6 @@ elif sec == "figuras":
                 key=f"dl_fig_{deporte}_{top_n}_{solo_hoy}",
             )
 
-# --- SECCIÓN 2: APUESTAS USA ---
-elif sec == "apuestas_usa":
-    st.subheader(f"Apuestas USA — {deporte}" if es else f"USA Lines & Totals — {deporte}")
-    if ap_activa.empty:
-        st.info(
-            "No hay líneas de referencia activas hoy para esta liga."
-            if es
-            else "No reference lines active today for this league."
-        )
-    else:
-        for _, row in ap_activa.iterrows():
-            hora = row.get("hora", "—")
-            vis = row.get("equipo1", "")
-            loc = row.get("equipo2", "")
-            gan = row.get("ganador", "—")
-            spread = row.get("spread", "—")
-            tot_ou = row.get("total_ou", "—")
-            rec_ou = row.get("recomendacion_ou", "—")
-            prob = row.get("probabilidad", "—")
-
-            st.markdown(
-                f"""
-                <div class="match-card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
-                        <strong>{hora} VET &nbsp;|&nbsp; {vis} @ {loc}</strong>
-                        <span class="signal-pill">{"Probabilidad" if es else "Probability"}: {prob}%</span>
-                    </div>
-                    <p style="margin:8px 0 4px 0; font-size:1.02rem;">
-                        <strong>{"Favorito proyectado" if es else "Projected side"}:</strong> {gan}
-                        &nbsp;|&nbsp;
-                        <strong>Spread:</strong> {spread}
-                    </p>
-                    <p style="margin:0; color:#e2e8f0; font-size:0.9rem;">
-                        <strong>Total / O-U:</strong> {tot_ou}
-                        &nbsp;|&nbsp;
-                        <strong>{"Lectura O/U" if es else "O/U lean"}:</strong> {rec_ou}
-                    </p>
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
-        st.dataframe(ap_activa, use_container_width=True, hide_index=True)
-
 # --- SECCIÓN 3: CLASIFICACIONES ---
 elif sec == "clasificaciones":
     st.subheader(f"Clasificaciones — {deporte}" if es else f"Standings — {deporte}")
@@ -752,6 +756,126 @@ elif sec == "boletin":
             st.markdown(f"### {r.get('titulo', '')}")
             st.caption(str(r.get("subtitulo", "")))
             st.markdown(str(r.get("contenido", "")))
+
+# --- SECCIÓN 6: ACCESO PRIVADO (SOLICITUD + +18 + CLAVE POR CORREO) ---
+elif sec == "acceso_privado":
+    st.subheader("Acceso Privado — Registro y Clave" if es else "Private Access — Registration & Key")
+    st.markdown(
+        """
+        <div class="match-card">
+            <p style="margin:0; font-size:0.95rem;">
+                Este módulo requiere registro formal, confirmación de mayoría de edad (+18) y activación mediante clave enviada al correo registrado.
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    col_izq, col_der = st.columns([1, 1])
+
+    with col_izq:
+        st.markdown("#### " + ("1. Solicitar Clave de Acceso" if es else "1. Request Access Key"))
+        b_c1, b_c2 = st.columns(2)
+        with b_c1:
+            if st.button("Continuar con Google" if es else "Continue with Google", key="btn_auth_google"):
+                st.session_state.proveedor_identidad = "Google"
+        with b_c2:
+            if st.button("Continuar con Apple" if es else "Continue with Apple", key="btn_auth_apple"):
+                st.session_state.proveedor_identidad = "Apple"
+
+        st.caption(f"Método seleccionado: {st.session_state.proveedor_identidad}")
+
+        with st.form("form_solicitud_acceso", clear_on_submit=True):
+            nombre_sol = st.text_input("Nombre o alias" if es else "Name or handle")
+            correo_sol = st.text_input("Correo electrónico" if es else "Email address")
+            liga_sol = st.selectbox("Interés principal" if es else "Primary interest", ["NBA", "NFL", "NBA + NFL"])
+            check_18 = st.checkbox(
+                "Confirmo que soy mayor de edad (+18) y acepto el uso informativo de este módulo."
+                if es
+                else "I confirm I am 18+ and accept the informational use of this module."
+            )
+            enviar_sol = st.form_submit_button("Solicitar clave al correo" if es else "Request access key by email")
+
+            if enviar_sol:
+                if not correo_sol.strip() or "@" not in correo_sol:
+                    st.warning("Ingresa un correo electrónico válido." if es else "Please enter a valid email address.")
+                elif not check_18:
+                    st.warning("Debes confirmar que eres mayor de edad (+18)." if es else "You must confirm you are 18+.")
+                else:
+                    guardado = _registrar_solicitud_acceso(
+                        nombre=nombre_sol,
+                        correo=correo_sol,
+                        proveedor=st.session_state.proveedor_identidad,
+                        liga_interes=liga_sol,
+                        mayor_edad=check_18,
+                    )
+                    if guardado:
+                        st.success(
+                            "Solicitud registrada. Una vez activada, recibirás tu clave en el correo indicado."
+                            if es
+                            else "Request logged. Once approved, your access key will be sent to your email."
+                        )
+                    else:
+                        st.error("No se pudo registrar la solicitud en este momento." if es else "Unable to log request right now.")
+
+    with col_der:
+        st.markdown("#### " + ("2. Ingresar Clave Habilitada" if es else "2. Enter Enabled Key"))
+        clave_input = st.text_input(
+            "Clave de acceso" if es else "Access key",
+            type="password",
+            key="input_clave_privada",
+        )
+        if st.button("Validar clave" if es else "Validate key", key="btn_validar_clave"):
+            if _validar_clave_acceso(clave_input):
+                st.session_state.acceso_privado_habilitado = True
+                st.success("Acceso habilitado para esta sesión." if es else "Access enabled for this session.")
+            else:
+                st.session_state.acceso_privado_habilitado = False
+                st.error("Clave no válida o aún no activada." if es else "Invalid or not yet activated key.")
+
+        if st.session_state.acceso_privado_habilitado:
+            if st.button("Cerrar sesión privada" if es else "Lock private view", key="btn_lock_privado"):
+                st.session_state.acceso_privado_habilitado = False
+                st.rerun()
+
+    if st.session_state.acceso_privado_habilitado:
+        st.markdown("---")
+        st.subheader(f"Datos Privados — {deporte}" if es else f"Private Data — {deporte}")
+        if ap_activa.empty:
+            st.info("Sin registros cargados para esta liga." if es else "No records loaded for this league.")
+        else:
+            for _, row in ap_activa.iterrows():
+                hora = row.get("hora", "—")
+                vis = row.get("equipo1", "")
+                loc = row.get("equipo2", "")
+                gan = row.get("ganador", "—")
+                spread = row.get("spread", "—")
+                tot_ou = row.get("total_ou", "—")
+                rec_ou = row.get("recomendacion_ou", "—")
+                prob = row.get("probabilidad", "—")
+
+                st.markdown(
+                    f"""
+                    <div class="match-card">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+                            <strong>{hora} VET &nbsp;|&nbsp; {vis} @ {loc}</strong>
+                            <span class="signal-pill">{"Probabilidad" if es else "Probability"}: {prob}%</span>
+                        </div>
+                        <p style="margin:8px 0 4px 0; font-size:1.02rem;">
+                            <strong>{"Proyección" if es else "Projection"}:</strong> {gan}
+                            &nbsp;|&nbsp;
+                            <strong>Spread:</strong> {spread}
+                        </p>
+                        <p style="margin:0; color:#e2e8f0; font-size:0.9rem;">
+                            <strong>Total / O-U:</strong> {tot_ou}
+                            &nbsp;|&nbsp;
+                            <strong>{"Lectura O/U" if es else "O/U lean"}:</strong> {rec_ou}
+                        </p>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+            st.dataframe(ap_activa, use_container_width=True, hide_index=True)
 
 # --- PIE DE PÁGINA LIMPIO ---
 st.markdown(
