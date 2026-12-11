@@ -82,6 +82,7 @@ st.markdown(
             color: #f1f5f9;
             line-height: 1.55;
         }
+        /* Forzar alto contraste en todo el árbol de Streamlit */
         [data-testid="stMetricLabel"],
         [data-testid="stMetricLabel"] p,
         .stMarkdown,
@@ -93,7 +94,6 @@ st.markdown(
         [data-testid="stCaptionContainer"],
         .stRadio label,
         .stSelectbox label,
-        .stCheckbox label,
         label {
             color: #f1f5f9 !important;
         }
@@ -101,6 +101,7 @@ st.markdown(
             color: #ffffff !important;
             font-weight: 800 !important;
         }
+        /* Botones de navegación y descarga bien visibles a simple vista */
         div.stButton > button,
         div.stDownloadButton > button {
             background-color: #162a4a !important;
@@ -160,8 +161,52 @@ def _get_secret_or_env(key: str) -> str:
     return os.environ.get(key, "").strip()
 
 
+def _registrar_solicitud_acceso(nombre: str, correo: str, proveedor: str, liga_interes: str, mayor_edad: bool) -> bool:
+    cols = ["fecha_hora", "nombre", "correo", "proveedor", "liga_interes", "mayor_edad_18", "estado"]
+    if os.path.exists(SOLICITUDES_LOG_FILE):
+        try:
+            df = pd.read_csv(SOLICITUDES_LOG_FILE)
+        except Exception:
+            df = pd.DataFrame(columns=cols)
+    else:
+        df = pd.DataFrame(columns=cols)
+
+    nueva_fila = {
+        "fecha_hora": pd.Timestamp.now(tz="America/Caracas").strftime("%Y-%m-%d %H:%M:%S"),
+        "nombre": nombre.strip(),
+        "correo": correo.strip().lower(),
+        "proveedor": proveedor,
+        "liga_interes": liga_interes,
+        "mayor_edad_18": "SI" if mayor_edad else "NO",
+        "estado": "pendiente",
+    }
+    df = pd.concat([df, pd.DataFrame([nueva_fila])], ignore_index=True)
+    try:
+        df.to_csv(SOLICITUDES_LOG_FILE, index=False)
+        return True
+    except Exception:
+        return False
+
+
+def _validar_clave_acceso(clave_ingresada: str) -> bool:
+    clave_limpia = clave_ingresada.strip()
+    if not clave_limpia:
+        return False
+    config_claves = _get_secret_or_env("ACCESO_PRIVADO_CLAVES")
+    if config_claves:
+        claves_validas = [c.strip() for c in config_claves.split(",") if c.strip()]
+        return clave_limpia in claves_validas
+    return False
+
+
 def inyectar_ga4_si_configurado():
-    ga4_id = _get_secret_or_env("GA4_MEASUREMENT_ID")
+    ga4_id = ""
+    try:
+        ga4_id = str(st.secrets.get("GA4_MEASUREMENT_ID", "")).strip()
+    except Exception:
+        ga4_id = ""
+    if not ga4_id:
+        ga4_id = os.environ.get("GA4_MEASUREMENT_ID", "").strip()
     if ga4_id.startswith("G-"):
         st.components.v1.html(
             f"""
@@ -236,45 +281,6 @@ def registrar_y_obtener_visitas() -> dict:
         "origen": st.session_state.get("origen_sesion_sabermetria", origen),
         "df": df,
     }
-
-
-def _registrar_solicitud_acceso(nombre: str, correo: str, proveedor: str, liga_interes: str, mayor_edad: bool) -> bool:
-    cols = ["fecha_hora", "nombre", "correo", "proveedor", "liga_interes", "mayor_edad_18", "estado"]
-    if os.path.exists(SOLICITUDES_LOG_FILE):
-        try:
-            df = pd.read_csv(SOLICITUDES_LOG_FILE)
-        except Exception:
-            df = pd.DataFrame(columns=cols)
-    else:
-        df = pd.DataFrame(columns=cols)
-
-    nueva_fila = {
-        "fecha_hora": pd.Timestamp.now(tz="America/Caracas").strftime("%Y-%m-%d %H:%M:%S"),
-        "nombre": nombre.strip(),
-        "correo": correo.strip().lower(),
-        "proveedor": proveedor,
-        "liga_interes": liga_interes,
-        "mayor_edad_18": "SI" if mayor_edad else "NO",
-        "estado": "pendiente",
-    }
-    df = pd.concat([df, pd.DataFrame([nueva_fila])], ignore_index=True)
-    try:
-        df.to_csv(SOLICITUDES_LOG_FILE, index=False)
-        return True
-    except Exception:
-        return False
-
-
-def _validar_clave_acceso(clave_ingresada: str) -> bool:
-    clave_limpia = clave_ingresada.strip()
-    if not clave_limpia:
-        return False
-    config_claves = _get_secret_or_env("ACCESO_PRIVADO_CLAVES")
-    if config_claves:
-        claves_validas = [c.strip() for c in config_claves.split(",") if c.strip()]
-        return clave_limpia in claves_validas
-    return False
-
 
 def compute_record(df: pd.DataFrame):
     if df.empty or "juegos" not in df.columns or "aciertos" not in df.columns:
@@ -370,7 +376,7 @@ def build_reasoning_report(row: pd.Series, clf_df: pd.DataFrame, chk_df: pd.Data
             else f"La señal es {senal}, respaldada por una brecha clara en eficiencia neta y consistencia de resultados recientes."
         )
         lines = [
-            f"EXPEDIENTE ANALÍTICO — SABERMETRÍA IA ({deporte})",
+            f"EXPEDIENTE ANALÍTICO — {'SABERMETRÍA IA'} ({deporte})",
             f"Partido: {vis} @ {loc} | Hora: {hora} VET",
             f"Proyección del Modelo: {gan} | Confianza: {conf}% | Señal: {senal}",
             f"Margen Proyectado: {margen} | Diferencia Neta (Local vs. Visitante): {dif_net} | Total Estimado: {tot_est}",
@@ -387,8 +393,7 @@ def build_reasoning_report(row: pd.Series, clf_df: pd.DataFrame, chk_df: pd.Data
         if nota_chk:
             lines.extend(["", "3. CONTROL PREVIO AL INICIO", f"- {nota_chk}"])
         lines.extend(["", "Fuente: https://sabermetriaia.streamlit.app/"])
-        return "
-".join(lines)
+        return "\n".join(lines)
 
     contexto_sede_en = (
         f"{gan} plays on the road yet maintains the quantitative edge even after accounting for home-court/field advantage."
@@ -418,8 +423,7 @@ def build_reasoning_report(row: pd.Series, clf_df: pd.DataFrame, chk_df: pd.Data
     if nota_chk:
         lines.extend(["", "3. PRE-GAME VERIFICATION", f"- {nota_chk}"])
     lines.extend(["", "Source: https://sabermetriaia.streamlit.app/"])
-    return "
-".join(lines)
+    return "\n".join(lines)
 
 
 # --- CARGA DE DATOS ---
@@ -532,16 +536,16 @@ with v_c2:
     st.metric(
         "Acumulado Registrado" if es else "Logged Total",
         str(stats_visitas["total"]),
-        f"UTM Total: {stats_visitas['tiktok']}",
+        f"TikTok UTM: {stats_visitas['tiktok']}",
     )
 with v_c3:
     st.caption(
-        "Registro persistente por día y origen UTM con soporte listo para Google Analytics 4 (GA4_MEASUREMENT_ID)."
+        "Registro persistente por día y origen UTM (?utm_source=tiktok) con soporte listo para Google Analytics 4 (GA4_MEASUREMENT_ID)."
         if es
-        else "Persistent daily & UTM source counter with built-in Google Analytics 4 (GA4_MEASUREMENT_ID) support."
+        else "Persistent daily & UTM source (?utm_source=tiktok) counter with built-in Google Analytics 4 (GA4_MEASUREMENT_ID) support."
     )
 
-# --- BARRA DE SECCIONES PÚBLICAS (SIN EXPONER MÓDULO PRIVADO) ---
+# --- BARRA DE SECCIONES VISIBLES A SIMPLE VISTA ---
 st.markdown(
     f'<div class="section-banner">{"SECCIONES DE LA APLICACIÓN" if es else "APPLICATION SECTIONS"}</div>',
     unsafe_allow_html=True,
@@ -571,9 +575,9 @@ if sec == "cartelera":
     st.subheader(f"Cartelera de Hoy — {deporte}" if es else f"Today's Slate — {deporte}")
     if cart_activa.empty:
         st.info(
-            "No hay partidos programados hoy en esta liga. Revisa Clasificaciones o Historial Auditado."
+            "No hay partidos programados hoy en esta liga. Revisa la sección de Apuestas USA o Clasificaciones."
             if es
-            else "No games scheduled today for this league. Check Standings or Audited History."
+            else "No games scheduled today for this league. Check USA Lines & Totals or Standings."
         )
     else:
         expedientes_jornada = []
@@ -627,13 +631,7 @@ if sec == "cartelera":
                 )
 
         if len(expedientes_jornada) > 1:
-            paquete_completo = "
-
-" + ("=" * 60) + "
-
-" + "
-
-".join(expedientes_jornada)
+            paquete_completo = "\n\n" + ("=" * 60) + "\n\n" + "\n\n".join(expedientes_jornada)
             st.download_button(
                 label=f"Descargar todos los análisis de la jornada {deporte} (.txt)" if es else f"Download full {deporte} slate dossiers (.txt)",
                 data=paquete_completo.encode("utf-8"),
@@ -716,8 +714,7 @@ elif sec == "figuras":
                 )
                 resumen_txt.append(f"#{rk} {nom} ({eq}, {rol}) | {dato} | {nota} | Impacto: {imp}")
 
-            export_fig = "
-".join([
+            export_fig = "\n".join([
                 f"{'FIGURAS CLAVE' if es else 'KEY PLAYERS'} ({deporte} - {top_n})",
                 "Fuente: https://sabermetriaia.streamlit.app/",
                 "",
@@ -731,42 +728,7 @@ elif sec == "figuras":
                 key=f"dl_fig_{deporte}_{top_n}_{solo_hoy}",
             )
 
-# --- SECCIÓN 3: CLASIFICACIONES ---
-elif sec == "clasificaciones":
-    st.subheader(f"Clasificaciones — {deporte}" if es else f"Standings — {deporte}")
-    if clf_activa.empty:
-        st.info("Clasificación no disponible." if es else "Standings not available.")
-    else:
-        confs = sorted(clf_activa["conferencia"].dropna().unique().tolist())
-        conf_sel = st.selectbox("Conferencia" if es else "Conference", confs)
-        vista_df = clf_activa[clf_activa["conferencia"] == conf_sel].sort_values("pos")
-        st.dataframe(vista_df, use_container_width=True, hide_index=True)
-
-# --- SECCIÓN 4: HISTORIAL AUDITADO ---
-elif sec == "historial":
-    st.subheader(f"Historial Auditado — {deporte}" if es else f"Audited History — {deporte}")
-    hist_df = nba_hist if deporte == "NBA" else nfl_hist
-    if hist_df.empty:
-        st.info("Historial no disponible." if es else "History not available.")
-    else:
-        hist_show = hist_df.sort_values("fecha", ascending=False)
-        st.dataframe(hist_show, use_container_width=True, hide_index=True)
-        chart_df = hist_df.set_index("fecha")[["efectividad"]]
-        st.line_chart(chart_df, height=240)
-
-# --- SECCIÓN 5: BOLETÍN Y NOTAS ---
-elif sec == "boletin":
-    st.subheader(f"Boletín y Notas — {deporte}" if es else f"Briefing & Notes — {deporte}")
-    news_df = nba_news if deporte == "NBA" else nfl_news
-    if news_df.empty:
-        st.info("Sin boletín publicado hoy." if es else "No briefing published today.")
-    else:
-        for _, r in news_df.iterrows():
-            st.markdown(f"### {r.get('titulo', '')}")
-            st.caption(str(r.get("subtitulo", "")))
-            st.markdown(str(r.get("contenido", "")))
-
-# --- SECCIÓN 6: ACCESO PRIVADO (SOLICITUD + +18 + CLAVE POR CORREO) ---
+# --- SECCIÓN PRIVADA: SOLICITUD + +18 + CLAVE POR CORREO ---
 elif sec == "acceso_privado":
     st.subheader("Acceso Privado — Registro y Clave" if es else "Private Access — Registration & Key")
     st.markdown(
@@ -885,6 +847,41 @@ elif sec == "acceso_privado":
                     unsafe_allow_html=True,
                 )
             st.dataframe(ap_activa, use_container_width=True, hide_index=True)
+
+# --- SECCIÓN 3: CLASIFICACIONES ---
+elif sec == "clasificaciones":
+    st.subheader(f"Clasificaciones — {deporte}" if es else f"Standings — {deporte}")
+    if clf_activa.empty:
+        st.info("Clasificación no disponible." if es else "Standings not available.")
+    else:
+        confs = sorted(clf_activa["conferencia"].dropna().unique().tolist())
+        conf_sel = st.selectbox("Conferencia" if es else "Conference", confs)
+        vista_df = clf_activa[clf_activa["conferencia"] == conf_sel].sort_values("pos")
+        st.dataframe(vista_df, use_container_width=True, hide_index=True)
+
+# --- SECCIÓN 4: HISTORIAL AUDITADO ---
+elif sec == "historial":
+    st.subheader(f"Historial Auditado — {deporte}" if es else f"Audited History — {deporte}")
+    hist_df = nba_hist if deporte == "NBA" else nfl_hist
+    if hist_df.empty:
+        st.info("Historial no disponible." if es else "History not available.")
+    else:
+        hist_show = hist_df.sort_values("fecha", ascending=False)
+        st.dataframe(hist_show, use_container_width=True, hide_index=True)
+        chart_df = hist_df.set_index("fecha")[["efectividad"]]
+        st.line_chart(chart_df, height=240)
+
+# --- SECCIÓN 5: BOLETÍN Y NOTAS ---
+elif sec == "boletin":
+    st.subheader(f"Boletín y Notas — {deporte}" if es else f"Briefing & Notes — {deporte}")
+    news_df = nba_news if deporte == "NBA" else nfl_news
+    if news_df.empty:
+        st.info("Sin boletín publicado hoy." if es else "No briefing published today.")
+    else:
+        for _, r in news_df.iterrows():
+            st.markdown(f"### {r.get('titulo', '')}")
+            st.caption(str(r.get("subtitulo", "")))
+            st.markdown(str(r.get("contenido", "")))
 
 # --- PIE DE PÁGINA LIMPIO ---
 st.markdown(
