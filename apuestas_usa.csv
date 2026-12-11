@@ -1,14 +1,2 @@
 hora,equipo1,equipo2,ganador,spread,total_ou,recomendacion_ou,probabilidad
-19:00,Charlotte Hornets,New York Knicks,New York Knicks,7.7,214.7,UNDER,74.6
-19:00,Orlando Magic,Chicago Bulls,Orlando Magic,0.3,226.8,OVER,51.0
-19:00,Philadelphia 76ers,Detroit Pistons,Detroit Pistons,3.9,220.7,UNDER,63.3
-19:00,Washington Wizards,Indiana Pacers,Indiana Pacers,4.6,227.2,OVER,65.6
-19:30,Brooklyn Nets,New Orleans Pelicans,New Orleans Pelicans,2.0,231.5,OVER,57.0
-19:30,Miami Heat,Cleveland Cavaliers,Cleveland Cavaliers,1.8,235.2,OVER,56.3
-20:00,Dallas Mavericks,Portland Trail Blazers,Portland Trail Blazers,5.3,224.4,UNDER,67.7
-20:00,Milwaukee Bucks,Toronto Raptors,Toronto Raptors,7.5,227.0,OVER,74.1
-21:00,Phoenix Suns,Oklahoma City Thunder,Oklahoma City Thunder,3.9,224.9,UNDER,63.3
-22:00,Golden State Warriors,Denver Nuggets,Denver Nuggets,2.4,226.1,OVER,58.3
-22:00,Los Angeles Lakers,Utah Jazz,Los Angeles Lakers,3.3,226.6,OVER,61.3
-22:00,Sacramento Kings,Minnesota Timberwolves,Minnesota Timberwolves,13.3,223.4,UNDER,86.6
-22:30,Los Angeles Clippers,Houston Rockets,Houston Rockets,9.7,225.8,OVER,79.5
+21:00,Boston Celtics,San Antonio Spurs,San Antonio Spurs,1.5,211.5,OVER,56.9

@@ -387,7 +387,8 @@ def build_reasoning_report(row: pd.Series, clf_df: pd.DataFrame, chk_df: pd.Data
         if nota_chk:
             lines.extend(["", "3. CONTROL PREVIO AL INICIO", f"- {nota_chk}"])
         lines.extend(["", "Fuente: https://sabermetriaia.streamlit.app/"])
-        return "\n".join(lines)
+        return "
+".join(lines)
 
     contexto_sede_en = (
         f"{gan} plays on the road yet maintains the quantitative edge even after accounting for home-court/field advantage."
@@ -417,7 +418,8 @@ def build_reasoning_report(row: pd.Series, clf_df: pd.DataFrame, chk_df: pd.Data
     if nota_chk:
         lines.extend(["", "3. PRE-GAME VERIFICATION", f"- {nota_chk}"])
     lines.extend(["", "Source: https://sabermetriaia.streamlit.app/"])
-    return "\n".join(lines)
+    return "
+".join(lines)
 
 
 # --- CARGA DE DATOS ---
@@ -625,7 +627,13 @@ if sec == "cartelera":
                 )
 
         if len(expedientes_jornada) > 1:
-            paquete_completo = "\n\n" + ("=" * 60) + "\n\n" + "\n\n".join(expedientes_jornada)
+            paquete_completo = "
+
+" + ("=" * 60) + "
+
+" + "
+
+".join(expedientes_jornada)
             st.download_button(
                 label=f"Descargar todos los análisis de la jornada {deporte} (.txt)" if es else f"Download full {deporte} slate dossiers (.txt)",
                 data=paquete_completo.encode("utf-8"),
@@ -708,7 +716,8 @@ elif sec == "figuras":
                 )
                 resumen_txt.append(f"#{rk} {nom} ({eq}, {rol}) | {dato} | {nota} | Impacto: {imp}")
 
-            export_fig = "\n".join([
+            export_fig = "
+".join([
                 f"{'FIGURAS CLAVE' if es else 'KEY PLAYERS'} ({deporte} - {top_n})",
                 "Fuente: https://sabermetriaia.streamlit.app/",
                 "",
