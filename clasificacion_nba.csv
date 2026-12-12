@@ -1,31 +1,31 @@
 conferencia,pos,equipo,pj,g,p,pct,pt,dif,ppg,papg,racha_5,forma
-Oeste,1,San Antonio Spurs,25,20,5,0.8,2936:2669,10.6,117.4,106.8,4/5 G,4/5 G G-G-G-P-G
-Oeste,2,Houston Rockets,24,19,5,0.792,2850:2623,9.5,118.8,109.3,5/5 G,5/5 G G-G-G-G-G
-Oeste,3,Los Angeles Lakers,24,18,6,0.75,2818:2689,5.4,117.4,112.0,2/5 G,2/5 G G-P-G-P-P
-Oeste,4,Minnesota Timberwolves,25,18,7,0.72,2881:2661,8.8,115.2,106.4,3/5 G,3/5 G G-G-G-P-P
-Oeste,5,Memphis Grizzlies,25,16,9,0.64,2869:2712,6.3,114.8,108.5,1/5 G,1/5 G P-G-P-P-P
-Oeste,6,Portland Trail Blazers,24,15,9,0.625,2735:2643,3.9,114.0,110.1,3/5 G,3/5 G G-P-G-G-P
-Oeste,7,Dallas Mavericks,23,13,10,0.565,2592:2575,0.7,112.7,112.0,3/5 G,3/5 G P-P-G-G-G
-Oeste,8,Golden State Warriors,23,13,10,0.565,2591:2584,0.4,112.7,112.3,3/5 G,3/5 G P-G-P-G-G
-Oeste,9,Denver Nuggets,22,12,10,0.545,2515:2548,-1.5,114.3,115.8,1/5 G,1/5 G P-P-P-G-P
-Oeste,10,Oklahoma City Thunder,24,12,12,0.5,2714:2657,2.4,113.1,110.7,2/5 G,2/5 G P-G-P-P-G
-Oeste,11,Phoenix Suns,23,10,13,0.435,2573:2630,-2.4,111.9,114.3,1/5 G,1/5 G G-P-P-P-P
-Oeste,12,Utah Jazz,25,7,18,0.28,2747:2873,-5.0,109.9,114.9,3/5 G,3/5 G P-G-G-P-G
-Oeste,13,New Orleans Pelicans,25,7,18,0.28,2861:3019,-6.4,114.4,120.8,2/5 G,2/5 G P-G-P-G-P
-Oeste,14,Los Angeles Clippers,23,5,18,0.217,2518:2655,-5.9,109.5,115.4,1/5 G,1/5 G P-P-G-P-P
-Oeste,15,Sacramento Kings,23,3,20,0.13,2441:2724,-12.3,106.1,118.4,1/5 G,1/5 G P-P-P-P-G
-Este,1,Philadelphia 76ers,25,18,7,0.72,2803:2781,0.9,112.1,111.2,3/5 G,3/5 G G-G-P-G-P
-Este,2,Boston Celtics,24,16,8,0.667,2671:2465,8.6,111.3,102.7,4/5 G,4/5 G G-G-G-G-P
-Este,3,Detroit Pistons,23,15,8,0.652,2554:2427,5.5,111.0,105.5,4/5 G,4/5 G G-G-P-G-G
-Este,4,Miami Heat,23,15,8,0.652,2746:2694,2.3,119.4,117.1,5/5 G,5/5 G G-G-G-G-G
-Este,5,Atlanta Hawks,23,14,9,0.609,2626:2566,2.6,114.2,111.6,3/5 G,3/5 G G-G-P-P-G
-Este,6,New York Knicks,24,13,11,0.542,2632:2552,3.4,109.7,106.3,1/5 G,1/5 G P-P-P-P-G
-Este,7,Orlando Magic,22,11,11,0.5,2373:2409,-1.6,107.9,109.5,3/5 G,3/5 G G-G-G-P-P
-Este,8,Toronto Raptors,23,10,13,0.435,2608:2572,1.6,113.4,111.8,3/5 G,3/5 G P-P-G-G-G
-Este,9,Cleveland Cavaliers,24,10,14,0.417,2766:2832,-2.8,115.2,118.0,1/5 G,1/5 G G-P-P-P-P
-Este,10,Chicago Bulls,23,9,14,0.391,2627:2765,-6.0,114.2,120.2,4/5 G,4/5 G P-G-G-G-G
-Este,11,Indiana Pacers,24,9,15,0.375,2711:2744,-1.3,113.0,114.3,2/5 G,2/5 G G-G-P-P-P
-Este,12,Washington Wizards,24,9,15,0.375,2638:2781,-6.0,109.9,115.9,1/5 G,1/5 G P-P-P-P-G
-Este,13,Brooklyn Nets,23,8,15,0.348,2560:2688,-5.6,111.3,116.9,3/5 G,3/5 G G-P-G-P-G
-Este,14,Charlotte Hornets,22,5,17,0.227,2259:2438,-8.1,102.7,110.8,1/5 G,1/5 G P-G-P-P-P
-Este,15,Milwaukee Bucks,25,5,20,0.2,2763:3002,-9.6,110.5,120.1,1/5 G,1/5 G P-P-P-G-P
+Oeste,1,San Antonio Spurs,25,20,5,0.8,2936:2669,10.6,117.4,106.8,4/5 G,G-G-G-P-G
+Oeste,2,Houston Rockets,24,19,5,0.792,2850:2623,9.5,118.8,109.3,5/5 G,G-G-G-G-G
+Oeste,3,Los Angeles Lakers,24,18,6,0.75,2818:2689,5.4,117.4,112.0,3/5 G,P-G-G-P-G
+Oeste,4,Minnesota Timberwolves,25,18,7,0.72,2881:2661,8.8,115.2,106.4,4/5 G,P-G-G-G-G
+Oeste,5,Memphis Grizzlies,25,16,9,0.64,2869:2712,6.3,114.8,108.5,1/5 G,P-G-P-P-P
+Oeste,6,Portland Trail Blazers,24,15,9,0.625,2735:2643,3.9,114.0,110.1,2/5 G,P-P-G-P-G
+Oeste,7,Dallas Mavericks,23,13,10,0.565,2592:2575,0.7,112.7,112.0,2/5 G,G-P-P-P-G
+Oeste,8,Golden State Warriors,23,13,10,0.565,2591:2584,0.4,112.7,112.3,3/5 G,G-G-P-G-P
+Oeste,9,Denver Nuggets,22,12,10,0.545,2515:2548,-1.5,114.3,115.8,1/5 G,P-G-P-P-P
+Oeste,10,Oklahoma City Thunder,24,12,12,0.5,2714:2657,2.4,113.1,110.7,2/5 G,G-P-P-G-P
+Oeste,11,Phoenix Suns,23,10,13,0.435,2573:2630,-2.4,111.9,114.3,1/5 G,P-P-G-P-P
+Oeste,12,Utah Jazz,25,7,18,0.28,2747:2873,-5.0,109.9,114.9,4/5 G,G-G-P-G-G
+Oeste,13,New Orleans Pelicans,25,7,18,0.28,2861:3019,-6.4,114.4,120.8,1/5 G,P-P-P-G-P
+Oeste,14,Los Angeles Clippers,23,5,18,0.217,2518:2655,-5.9,109.5,115.4,1/5 G,P-P-P-G-P
+Oeste,15,Sacramento Kings,23,3,20,0.13,2441:2724,-12.3,106.1,118.4,1/5 G,G-P-P-P-P
+Este,1,Philadelphia 76ers,25,18,7,0.72,2803:2781,0.9,112.1,111.2,2/5 G,P-P-G-G-P
+Este,2,Boston Celtics,24,16,8,0.667,2671:2465,8.6,111.3,102.7,4/5 G,G-G-G-G-P
+Este,3,Detroit Pistons,23,15,8,0.652,2554:2427,5.5,111.0,105.5,4/5 G,G-P-G-G-G
+Este,4,Miami Heat,23,15,8,0.652,2746:2694,2.3,119.4,117.1,4/5 G,G-P-G-G-G
+Este,5,Atlanta Hawks,23,14,9,0.609,2626:2566,2.6,114.2,111.6,2/5 G,P-G-P-P-G
+Este,6,New York Knicks,24,13,11,0.542,2632:2552,3.4,109.7,106.3,2/5 G,G-P-P-P-G
+Este,7,Orlando Magic,22,11,11,0.5,2373:2409,-1.6,107.9,109.5,4/5 G,P-G-G-G-G
+Este,8,Toronto Raptors,23,10,13,0.435,2608:2572,1.6,113.4,111.8,3/5 G,G-G-P-P-G
+Este,9,Cleveland Cavaliers,24,10,14,0.417,2766:2832,-2.8,115.2,118.0,1/5 G,P-P-G-P-P
+Este,10,Chicago Bulls,23,9,14,0.391,2627:2765,-6.0,114.2,120.2,3/5 G,G-P-P-G-G
+Este,11,Indiana Pacers,24,9,15,0.375,2711:2744,-1.3,113.0,114.3,3/5 G,P-G-G-G-P
+Este,12,Washington Wizards,24,9,15,0.375,2638:2781,-6.0,109.9,115.9,2/5 G,G-G-P-P-P
+Este,13,Brooklyn Nets,23,8,15,0.348,2560:2688,-5.6,111.3,116.9,4/5 G,G-G-G-P-G
+Este,14,Charlotte Hornets,22,5,17,0.227,2259:2438,-8.1,102.7,110.8,1/5 G,P-P-P-G-P
+Este,15,Milwaukee Bucks,25,5,20,0.2,2763:3002,-9.6,110.5,120.1,3/5 G,P-P-G-G-G
