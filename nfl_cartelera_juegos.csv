@@ -1,14 +1,2 @@
 hora,equipo1,equipo2,ganador,margen_proyectado,confianza,nivel_senal,diferencia_neta,total_estimado
-14:00,Baltimore Ravens,Tampa Bay Buccaneers,Tampa Bay Buccaneers,8.3,69.6,FUERTE,4.9,46.1
-14:00,Carolina Panthers,New Orleans Saints,Carolina Panthers,4.7,62.4,MODERADA,-4.6,49.2
-14:00,Cincinnati Bengals,Kansas City Chiefs,Kansas City Chiefs,5.7,64.4,MODERADA,3.0,44.2
-14:00,Cleveland Browns,Atlanta Falcons,Cleveland Browns,4.5,62.0,MODERADA,-5.1,42.0
-14:00,Detroit Lions,Tennessee Titans,Detroit Lions,14.7,76.0,FUERTE,-14.6,50.2
-14:00,Miami Dolphins,Chicago Bears,Chicago Bears,23.9,76.0,FUERTE,18.4,44.2
-14:00,New York Jets,Denver Broncos,Denver Broncos,10.1,73.2,FUERTE,6.7,44.3
-14:00,Philadelphia Eagles,Indianapolis Colts,Philadelphia Eagles,0.4,53.8,AJUSTADA,-1.7,47.1
-14:00,Washington Commanders,Houston Texans,Houston Texans,6.9,66.8,FUERTE,4.9,46.0
-17:05,Las Vegas Raiders,Los Angeles Chargers,Las Vegas Raiders,5.5,64.0,MODERADA,-6.8,47.5
-17:25,San Francisco 49ers,Los Angeles Rams,San Francisco 49ers,4.0,61.0,MODERADA,-4.6,46.6
-17:25,Seattle Seahawks,New York Giants,Seattle Seahawks,3.4,59.8,MODERADA,-5.4,43.4
-21:20,Green Bay Packers,Buffalo Bills,Buffalo Bills,11.8,76.0,FUERTE,8.4,47.2
+21:15,Jacksonville Jaguars,Pittsburgh Steelers,Jacksonville Jaguars,4.8,62.6,MODERADA,-6.8,42.4
