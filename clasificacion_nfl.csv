@@ -1,10 +1,10 @@
 conferencia,pos,equipo,pj,g,p,pct,pt,dif,ppg,papg,racha_5,forma
 AFC,1,Buffalo Bills,13,11,2,0.846,390:281,8.4,30.0,21.6,4/5 G,G-P-G-G-G
 AFC,2,Denver Broncos,13,10,3,0.769,306:269,2.8,23.5,20.7,4/5 G,G-G-P-G-G
-AFC,3,Kansas City Chiefs,13,9,4,0.692,318:216,7.9,24.5,16.6,3/5 G,P-G-P-G-G
-AFC,4,Cincinnati Bengals,13,9,4,0.692,357:271,6.7,27.5,20.8,3/5 G,G-P-G-P-G
-AFC,5,Jacksonville Jaguars,12,8,4,0.667,333:214,10.0,27.8,17.8,3/5 G,P-G-P-G-G
-AFC,6,Pittsburgh Steelers,12,8,4,0.667,254:216,3.2,21.2,18.0,3/5 G,G-G-P-P-G
+AFC,3,Jacksonville Jaguars,13,9,4,0.692,360:223,10.5,27.7,17.2,3/5 G,G-P-G-P-G
+AFC,4,Kansas City Chiefs,13,9,4,0.692,318:216,7.9,24.5,16.6,3/5 G,P-G-P-G-G
+AFC,5,Cincinnati Bengals,13,9,4,0.692,357:271,6.7,27.5,20.8,3/5 G,G-P-G-P-G
+AFC,6,Pittsburgh Steelers,13,8,5,0.615,263:243,1.5,20.2,18.7,2/5 G,P-G-G-P-P
 AFC,7,Cleveland Browns,13,8,5,0.615,255:259,-0.3,19.6,19.9,3/5 G,G-G-P-G-P
 AFC,8,New England Patriots,13,7,6,0.538,291:286,0.4,22.4,22.0,2/5 G,P-G-G-P-P
 AFC,9,Houston Texans,13,5,8,0.385,314:280,2.7,24.2,21.5,2/5 G,P-P-G-G-P
