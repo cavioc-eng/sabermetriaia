@@ -1,12 +1,12 @@
 conferencia,pos,equipo,pj,g,p,pct,pt,dif,ppg,papg,racha_5,forma
-Oeste,1,San Antonio Spurs,26,21,5,0.808,3047:2775,10.5,117.2,106.7,4/5 G,G-G-G-G-P
+Oeste,1,San Antonio Spurs,27,22,5,0.815,3164:2888,10.2,117.2,107.0,5/5 G,G-G-G-G-G
 Oeste,2,Los Angeles Lakers,25,19,6,0.76,2929:2792,5.5,117.2,111.7,3/5 G,G-P-G-G-P
 Oeste,3,Minnesota Timberwolves,27,20,7,0.741,3131:2895,8.8,116.0,107.2,4/5 G,G-G-P-G-G
 Oeste,4,Houston Rockets,26,19,7,0.731,3064:2851,8.1,117.8,109.7,3/5 G,P-P-G-G-G
 Oeste,5,Memphis Grizzlies,27,18,9,0.667,3140:2944,7.3,116.3,109.0,3/5 G,G-G-P-G-P
-Oeste,6,Portland Trail Blazers,25,15,10,0.6,2849:2764,3.4,114.0,110.6,1/5 G,P-P-P-G-P
-Oeste,7,Dallas Mavericks,24,14,10,0.583,2711:2679,1.4,113.0,111.6,2/5 G,G-G-P-P-P
-Oeste,8,Denver Nuggets,23,13,10,0.565,2652:2671,-0.8,115.3,116.1,2/5 G,G-P-G-P-P
+Oeste,6,Dallas Mavericks,24,14,10,0.583,2711:2679,1.4,113.0,111.6,2/5 G,G-G-P-P-P
+Oeste,7,Denver Nuggets,24,14,10,0.583,2772:2782,-0.4,115.5,115.9,3/5 G,G-G-P-G-P
+Oeste,8,Portland Trail Blazers,26,15,11,0.577,2960:2884,2.9,113.8,110.9,1/5 G,P-P-P-P-G
 Oeste,9,Golden State Warriors,25,14,11,0.56,2836:2825,0.4,113.4,113.0,3/5 G,P-G-G-G-P
 Oeste,10,Oklahoma City Thunder,25,13,12,0.52,2830:2767,2.5,113.2,110.7,3/5 G,G-G-P-P-G
 Oeste,11,Phoenix Suns,25,11,14,0.44,2816:2867,-2.1,112.6,114.7,2/5 G,G-P-P-P-G
@@ -23,8 +23,8 @@ Este,6,Orlando Magic,24,13,11,0.542,2624:2610,0.5,109.3,108.8,4/5 G,G-G-P-G-G
 Este,7,New York Knicks,26,14,12,0.538,2843:2763,3.0,109.3,106.3,2/5 G,G-P-G-P-P
 Este,8,Toronto Raptors,25,10,15,0.4,2817:2798,0.8,112.7,111.9,2/5 G,P-P-G-G-P
 Este,9,Indiana Pacers,25,10,15,0.4,2833:2852,-0.8,113.3,114.1,4/5 G,G-P-G-G-G
-Este,10,Cleveland Cavaliers,25,10,15,0.4,2872:2948,-3.0,114.9,117.9,1/5 G,P-P-P-G-P
-Este,11,Chicago Bulls,25,10,15,0.4,2862:2997,-5.4,114.5,119.9,2/5 G,P-G-G-P-P
+Este,10,Chicago Bulls,25,10,15,0.4,2862:2997,-5.4,114.5,119.9,2/5 G,P-G-G-P-P
+Este,11,Cleveland Cavaliers,26,10,16,0.385,2985:3065,-3.1,114.8,117.9,1/5 G,P-P-P-P-G
 Este,12,Brooklyn Nets,25,9,16,0.36,2773:2909,-5.5,110.9,116.4,4/5 G,G-P-G-G-G
 Este,13,Washington Wizards,26,9,17,0.346,2831:3011,-6.9,108.9,115.8,2/5 G,P-P-G-G-P
 Este,14,Charlotte Hornets,24,7,17,0.292,2465:2627,-6.8,102.7,109.5,2/5 G,G-G-P-P-P
