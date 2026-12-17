@@ -1,14 +1,4 @@
 hora,equipo1,equipo2,ganador,margen_proyectado,confianza,nivel_senal,diferencia_neta,total_estimado
-20:00,Boston Celtics,Washington Wizards,Boston Celtics,17.3,74.0,FUERTE,-16.4,219.9
-20:00,Charlotte Hornets,Los Angeles Clippers,Los Angeles Clippers,1.6,54.9,AJUSTADA,0.9,218.4
-20:00,Detroit Pistons,Phoenix Suns,Detroit Pistons,5.0,61.0,MODERADA,-6.5,222.1
-20:00,Indiana Pacers,Golden State Warriors,Golden State Warriors,1.9,55.4,AJUSTADA,1.2,226.9
-20:00,Orlando Magic,Cleveland Cavaliers,Orlando Magic,6.0,62.8,MODERADA,-3.6,225.4
-20:30,Brooklyn Nets,Dallas Mavericks,Dallas Mavericks,6.8,64.2,FUERTE,6.9,225.9
-20:30,Toronto Raptors,San Antonio Spurs,San Antonio Spurs,11.8,73.2,FUERTE,9.4,224.4
-21:00,Chicago Bulls,Utah Jazz,Utah Jazz,1.6,54.9,AJUSTADA,0.1,230.4
-21:00,Memphis Grizzlies,Miami Heat,Memphis Grizzlies,2.5,56.5,AJUSTADA,-4.8,230.4
-21:00,New Orleans Pelicans,New York Knicks,New York Knicks,11.0,71.8,FUERTE,8.7,224.9
-21:00,Oklahoma City Thunder,Sacramento Kings,Oklahoma City Thunder,14.9,74.0,FUERTE,-14.8,224.4
-21:30,Houston Rockets,Milwaukee Bucks,Houston Rockets,18.8,74.0,FUERTE,-18.7,229.0
-22:30,Minnesota Timberwolves,Los Angeles Lakers,Minnesota Timberwolves,2.6,56.7,AJUSTADA,-3.3,226.1
+20:00,Indiana Pacers,Portland Trail Blazers,Portland Trail Blazers,3.4,58.1,MODERADA,2.8,226.2
+20:00,Philadelphia 76ers,Dallas Mavericks,Dallas Mavericks,4.1,59.4,MODERADA,2.5,224.4
+22:00,Denver Nuggets,Atlanta Hawks,Atlanta Hawks,3.0,57.4,AJUSTADA,2.3,228.8
