@@ -1,4 +1,8 @@
+import json
 import os
+import smtplib
+import urllib.request
+from email.message import EmailMessage
 import pandas as pd
 import streamlit as st
 
@@ -186,6 +190,66 @@ def _registrar_solicitud_acceso(nombre: str, correo: str, proveedor: str, liga_i
         return True
     except Exception:
         return False
+
+
+def _enviar_notificacion_smtp(nombre: str, correo: str, liga_interes: str, fecha_hora: str) -> tuple[bool, str]:
+    smtp_host = _get_secret_or_env("SMTP_HOST") or "smtp.gmail.com"
+    smtp_port_raw = _get_secret_or_env("SMTP_PORT") or "587"
+    smtp_user = _get_secret_or_env("SMTP_USER")
+    smtp_pass = _get_secret_or_env("SMTP_APP_PASSWORD")
+    notify_to = _get_secret_or_env("NOTIFY_EMAIL") or smtp_user
+
+    if not smtp_user or not smtp_pass or not notify_to:
+        return False, "SMTP no configurado"
+
+    try:
+        smtp_port = int(smtp_port_raw)
+    except ValueError:
+        smtp_port = 587
+
+    msg = EmailMessage()
+    msg["Subject"] = f"[Sabermetría IA] Nueva solicitud de acceso privado ({liga_interes})"
+    msg["From"] = smtp_user
+    msg["To"] = notify_to
+    msg.set_content(
+        f"Nueva solicitud de acceso privado en Sabermetría IA:\n"
+        f"- Fecha/Hora: {fecha_hora}\n"
+        f"- Nombre/Alias: {nombre or '—'}\n"
+        f"- Correo: {correo}\n"
+        f"- Interés: {liga_interes}\n"
+        f"- Mayor de edad (+18): SI\n"
+    )
+
+    try:
+        with smtplib.SMTP(smtp_host, smtp_port, timeout=12) as server:
+            server.starttls()
+            server.login(smtp_user, smtp_pass)
+            server.send_message(msg)
+        return True, "Correo enviado"
+    except Exception as exc:
+        return False, str(exc)
+
+
+def _enviar_webhook_sheets(payload: dict) -> tuple[bool, str]:
+    webhook_url = _get_secret_or_env("WEBHOOK_SOLICITUDES_URL")
+    if not webhook_url:
+        return False, "Webhook no configurado"
+
+    try:
+        data = json.dumps(payload).encode("utf-8")
+        req = urllib.request.Request(
+            webhook_url,
+            data=data,
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=12) as resp:
+            status = resp.getcode()
+        if 200 <= status < 300:
+            return True, "Registrado en hoja/webhook"
+        return False, f"HTTP {status}"
+    except Exception as exc:
+        return False, str(exc)
 
 
 def _validar_clave_acceso(clave_ingresada: str) -> bool:
@@ -449,8 +513,6 @@ if "seccion_activa" not in st.session_state:
     st.session_state.seccion_activa = "cartelera"
 if "acceso_privado_habilitado" not in st.session_state:
     st.session_state.acceso_privado_habilitado = False
-if "proveedor_identidad" not in st.session_state:
-    st.session_state.proveedor_identidad = "Cuenta Google"
 
 # --- CONTROLES SUPERIORES COMPACTOS ---
 top_c1, top_c2, top_c3 = st.columns([2, 2, 2])
@@ -728,14 +790,14 @@ elif sec == "figuras":
                 key=f"dl_fig_{deporte}_{top_n}_{solo_hoy}",
             )
 
-# --- SECCIÓN PRIVADA: SOLICITUD + +18 + CLAVE POR CORREO ---
+# --- SECCIÓN PRIVADA: SOLICITUD + +18 + WHATSAPP/GMAIL + CLAVE ---
 elif sec == "acceso_privado":
-    st.subheader("Acceso Privado — Registro y Clave" if es else "Private Access — Registration & Key")
+    st.subheader("Acceso Privado — Solicitud y Clave" if es else "Private Access — Request & Key")
     st.markdown(
         """
         <div class="match-card">
             <p style="margin:0; font-size:0.95rem;">
-                Este módulo requiere registro formal, confirmación de mayoría de edad (+18) y activación mediante clave enviada al correo registrado.
+                Completa tu solicitud (+18) para quedar registrado y pedir tu clave de activación por WhatsApp o correo. Si ya tienes una clave vigente, valídala a la derecha.
             </p>
         </div>
         """,
@@ -746,15 +808,20 @@ elif sec == "acceso_privado":
 
     with col_izq:
         st.markdown("#### " + ("1. Solicitar Clave de Acceso" if es else "1. Request Access Key"))
-        b_c1, b_c2 = st.columns(2)
-        with b_c1:
-            if st.button("Continuar con Google" if es else "Continue with Google", key="btn_auth_google"):
-                st.session_state.proveedor_identidad = "Google"
-        with b_c2:
-            if st.button("Continuar con Apple" if es else "Continue with Apple", key="btn_auth_apple"):
-                st.session_state.proveedor_identidad = "Apple"
 
-        st.caption(f"Método seleccionado: {st.session_state.proveedor_identidad}")
+        wa_url = _get_secret_or_env("WHATSAPP_URL")
+        if wa_url:
+            st.link_button(
+                "Solicitar activación rápida por WhatsApp" if es else "Request quick activation on WhatsApp",
+                wa_url,
+                use_container_width=True,
+            )
+        else:
+            st.caption(
+                "Tip: configura WHATSAPP_URL en Secrets para activar el botón directo de WhatsApp."
+                if es
+                else "Tip: set WHATSAPP_URL in Secrets to enable the direct WhatsApp button."
+            )
 
         with st.form("form_solicitud_acceso", clear_on_submit=True):
             nombre_sol = st.text_input("Nombre o alias" if es else "Name or handle")
@@ -765,7 +832,7 @@ elif sec == "acceso_privado":
                 if es
                 else "I confirm I am 18+ and accept the informational use of this module."
             )
-            enviar_sol = st.form_submit_button("Solicitar clave al correo" if es else "Request access key by email")
+            enviar_sol = st.form_submit_button("Enviar solicitud" if es else "Submit request")
 
             if enviar_sol:
                 if not correo_sol.strip() or "@" not in correo_sol:
@@ -773,18 +840,40 @@ elif sec == "acceso_privado":
                 elif not check_18:
                     st.warning("Debes confirmar que eres mayor de edad (+18)." if es else "You must confirm you are 18+.")
                 else:
+                    fecha_hora_ve = pd.Timestamp.now(tz="America/Caracas").strftime("%Y-%m-%d %H:%M:%S")
                     guardado = _registrar_solicitud_acceso(
                         nombre=nombre_sol,
                         correo=correo_sol,
-                        proveedor=st.session_state.proveedor_identidad,
+                        proveedor="Formulario Web",
                         liga_interes=liga_sol,
                         mayor_edad=check_18,
                     )
-                    if guardado:
+                    smtp_ok, smtp_msg = _enviar_notificacion_smtp(
+                        nombre=nombre_sol,
+                        correo=correo_sol.strip().lower(),
+                        liga_interes=liga_sol,
+                        fecha_hora=fecha_hora_ve,
+                    )
+                    wh_ok, wh_msg = _enviar_webhook_sheets(
+                        {
+                            "fecha_hora": fecha_hora_ve,
+                            "nombre": nombre_sol.strip(),
+                            "correo": correo_sol.strip().lower(),
+                            "liga_interes": liga_sol,
+                            "mayor_edad_18": "SI",
+                        }
+                    )
+                    if guardado or smtp_ok or wh_ok:
+                        detalles = []
+                        if smtp_ok:
+                            detalles.append("notificación enviada por correo")
+                        if wh_ok:
+                            detalles.append("guardada en hoja/webhook")
+                        extra = f" ({', '.join(detalles)})." if detalles else " (pendiente de revisión manual; configura SMTP o Webhook en Secrets para avisos automáticos)."
                         st.success(
-                            "Solicitud registrada. Una vez activada, recibirás tu clave en el correo indicado."
+                            f"Solicitud registrada{extra}"
                             if es
-                            else "Request logged. Once approved, your access key will be sent to your email."
+                            else f"Request logged{extra}"
                         )
                     else:
                         st.error("No se pudo registrar la solicitud en este momento." if es else "Unable to log request right now.")
