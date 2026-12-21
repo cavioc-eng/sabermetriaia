@@ -135,7 +135,32 @@ st.markdown(
             font-size: 0.88rem;
             text-align: center;
         }
-    </style>
+    
+/* Fix Streamlit expander contrast in dark mode (Sabermetria IA) */
+div[data-testid="stExpander"],
+div[data-testid="stExpander"] > details,
+div[data-testid="stExpander"] summary,
+div[data-testid="stExpander"] summary > div,
+div[data-testid="stExpander"] summary p,
+div[data-testid="stExpander"] summary span,
+div[data-testid="stExpander"] summary svg,
+.streamlit-expanderHeader {
+    background-color: #0e1d30 !important;
+    color: #f1f5f9 !important;
+    fill: #f1f5f9 !important;
+    border-color: rgba(148, 163, 184, 0.35) !important;
+}
+div[data-testid="stExpander"] > details {
+    border-radius: 10px !important;
+    overflow: hidden !important;
+}
+div[data-testid="stExpander"] summary:hover,
+div[data-testid="stExpander"] summary:focus {
+    background-color: #152b47 !important;
+    color: #ffffff !important;
+}
+
+</style>
     """,
     unsafe_allow_html=True,
 )
