@@ -1,11 +1,4 @@
 hora,equipo1,equipo2,ganador,margen_proyectado,confianza,nivel_senal,diferencia_neta,total_estimado
-20:00,Charlotte Hornets,Philadelphia 76ers,Philadelphia 76ers,3.3,57.9,MODERADA,4.2,218.0
-20:00,Cleveland Cavaliers,New York Knicks,New York Knicks,7.4,65.3,FUERTE,5.1,224.4
-20:00,Orlando Magic,Sacramento Kings,Orlando Magic,10.3,70.5,FUERTE,-11.0,221.0
-20:30,Brooklyn Nets,Portland Trail Blazers,Portland Trail Blazers,10.0,70.0,FUERTE,8.5,225.1
-20:30,Miami Heat,Chicago Bulls,Miami Heat,6.4,63.5,MODERADA,-7.1,233.9
-21:00,Minnesota Timberwolves,Phoenix Suns,Minnesota Timberwolves,5.2,61.4,MODERADA,-8.3,225.6
-21:00,New Orleans Pelicans,Memphis Grizzlies,Memphis Grizzlies,14.6,74.0,FUERTE,11.5,228.8
-21:00,San Antonio Spurs,Milwaukee Bucks,San Antonio Spurs,22.3,74.0,FUERTE,-20.6,226.4
-23:00,Los Angeles Lakers,Indiana Pacers,Los Angeles Lakers,4.9,60.8,MODERADA,-5.6,228.8
-23:30,Los Angeles Clippers,Denver Nuggets,Denver Nuggets,8.1,66.6,FUERTE,5.8,227.9
+20:00,Washington Wizards,Toronto Raptors,Toronto Raptors,9.1,68.4,FUERTE,6.8,223.7
+21:00,Oklahoma City Thunder,Detroit Pistons,Detroit Pistons,0.2,52.4,AJUSTADA,1.1,221.1
+23:30,Golden State Warriors,Dallas Mavericks,Dallas Mavericks,5.1,61.2,MODERADA,2.0,225.9
