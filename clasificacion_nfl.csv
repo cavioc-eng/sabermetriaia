@@ -1,13 +1,13 @@
 conferencia,pos,equipo,pj,g,p,pct,pt,dif,ppg,papg,racha_5,forma
-AFC,1,Buffalo Bills,14,12,2,0.857,424:309,8.2,30.3,22.1,4/5 G,G-G-P-G-G
-AFC,2,Denver Broncos,14,11,3,0.786,337:299,2.7,24.1,21.4,4/5 G,G-G-G-P-G
+AFC,1,Buffalo Bills,15,13,2,0.867,448:329,8.0,29.9,21.9,4/5 G,G-G-G-P-G
+AFC,2,Denver Broncos,15,11,4,0.733,357:323,2.3,23.8,21.5,3/5 G,P-G-G-G-P
 AFC,3,Jacksonville Jaguars,14,10,4,0.714,376:233,10.3,26.9,16.6,3/5 G,G-G-P-G-P
 AFC,4,Kansas City Chiefs,14,9,5,0.643,338:239,7.0,24.1,17.1,2/5 G,P-P-G-P-G
 AFC,5,Cincinnati Bengals,14,9,5,0.643,377:316,4.3,26.9,22.6,2/5 G,P-G-P-G-P
 AFC,6,Pittsburgh Steelers,14,8,5,0.607,276:256,1.4,19.7,18.3,2/5 G,E-P-G-G-P
 AFC,7,New England Patriots,14,8,6,0.571,314:306,0.5,22.4,21.9,3/5 G,G-P-G-G-P
 AFC,8,Cleveland Browns,14,8,6,0.571,268:280,-0.9,19.1,20.0,3/5 G,P-G-G-P-G
-AFC,9,Houston Texans,14,5,9,0.357,324:296,2.0,23.1,21.1,2/5 G,P-P-P-G-G
+AFC,9,Houston Texans,15,6,9,0.4,341:309,2.1,22.7,20.6,2/5 G,G-P-P-P-G
 AFC,10,New York Jets,14,5,9,0.357,301:328,-1.9,21.5,23.4,3/5 G,G-P-G-G-P
 AFC,11,Las Vegas Raiders,14,5,9,0.357,339:412,-5.2,24.2,29.4,1/5 G,P-P-G-P-P
 AFC,12,Baltimore Ravens,14,4,9,0.321,310:366,-4.0,22.1,26.1,0/5 G,E-P-P-P-P
@@ -16,18 +16,18 @@ AFC,14,Tennessee Titans,14,3,11,0.214,288:392,-7.4,20.6,28.0,2/5 G,G-P-G-P-P
 AFC,15,Los Angeles Chargers,14,2,12,0.143,252:370,-8.4,18.0,26.4,1/5 G,P-G-P-P-P
 AFC,16,Miami Dolphins,14,1,13,0.071,209:371,-11.6,14.9,26.5,0/5 G,P-P-P-P-P
 NFC,1,San Francisco 49ers,14,13,1,0.929,427:279,10.6,30.5,19.9,5/5 G,G-G-G-G-G
-NFC,2,Chicago Bears,14,11,3,0.786,385:298,6.2,27.5,21.3,4/5 G,P-G-G-G-G
+NFC,2,Chicago Bears,15,12,3,0.8,406:317,6.0,27.1,21.1,4/5 G,G-P-G-G-G
 NFC,3,Detroit Lions,14,11,3,0.786,401:319,5.8,28.6,22.8,4/5 G,G-G-G-P-G
 NFC,4,Minnesota Vikings,14,10,4,0.714,278:228,3.6,19.9,16.3,3/5 G,P-G-G-G-P
-NFC,5,Seattle Seahawks,14,9,5,0.643,339:232,7.6,24.2,16.6,4/5 G,G-G-G-P-G
+NFC,5,Seattle Seahawks,15,10,5,0.667,359:245,7.6,23.9,16.3,4/5 G,G-G-G-G-P
 NFC,6,New York Giants,14,8,5,0.607,314:328,-1.0,22.4,23.4,3/5 G,G-P-P-G-G
-NFC,7,Los Angeles Rams,14,8,6,0.571,326:267,4.2,23.3,19.1,3/5 G,G-P-P-G-G
-NFC,8,Carolina Panthers,14,8,6,0.571,406:374,2.3,29.0,26.7,4/5 G,G-G-P-G-G
-NFC,9,Green Bay Packers,14,8,6,0.571,337:314,1.7,24.1,22.4,2/5 G,G-P-G-P-P
+NFC,7,Carolina Panthers,14,8,6,0.571,406:374,2.3,29.0,26.7,4/5 G,G-G-P-G-G
+NFC,8,Los Angeles Rams,15,8,7,0.533,339:287,3.5,22.6,19.1,2/5 G,P-G-P-P-G
+NFC,9,Green Bay Packers,15,8,7,0.533,356:335,1.4,23.7,22.3,2/5 G,P-G-P-G-P
 NFC,10,Washington Commanders,14,6,7,0.464,308:328,-1.4,22.0,23.4,3/5 G,P-G-P-G-G
 NFC,11,Tampa Bay Buccaneers,14,5,9,0.357,316:323,-0.5,22.6,23.1,2/5 G,P-G-G-P-P
 NFC,12,Dallas Cowboys,14,5,9,0.357,408:417,-0.7,29.1,29.8,1/5 G,P-P-P-G-P
 NFC,13,New Orleans Saints,14,4,10,0.286,311:381,-5.0,22.2,27.2,1/5 G,G-P-P-P-P
 NFC,14,Atlanta Falcons,14,4,10,0.286,262:354,-6.6,18.7,25.3,1/5 G,G-P-P-P-P
-NFC,15,Philadelphia Eagles,14,4,10,0.286,261:366,-7.5,18.6,26.1,2/5 G,P-P-P-G-G
-NFC,16,Arizona Cardinals,14,4,10,0.286,261:423,-11.6,18.6,30.2,1/5 G,P-G-P-P-P
+NFC,15,Arizona Cardinals,14,4,10,0.286,261:423,-11.6,18.6,30.2,1/5 G,P-G-P-P-P
+NFC,16,Philadelphia Eagles,15,4,11,0.267,274:383,-7.2,18.3,25.5,1/5 G,P-P-P-P-G

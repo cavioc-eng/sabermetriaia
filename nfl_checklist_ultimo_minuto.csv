@@ -1,4 +1,3 @@
 hora,partido,lectura_modelo,probabilidad,nivel_senal,estado_verificacion
-14:00,Chicago Bears @ Green Bay Packers,Chicago Bears (4.1),59.4%,MODERADA,"Chicago Bears (11-3, dif +6.2, 4/5 G) vs Green Bay Packers (8-6, dif +1.7, 2/5 G). Ritmo medio (~47.7 pts)."
-17:30,Denver Broncos @ Buffalo Bills,Buffalo Bills (7.5),65.5%,FUERTE,"Denver Broncos (11-3, dif +2.7, 4/5 G) vs Buffalo Bills (12-2, dif +8.2, 4/5 G). Ritmo medio (~49.0 pts)."
-21:15,Seattle Seahawks @ Los Angeles Rams,Seattle Seahawks (2.2),56.0%,AJUSTADA,"Seattle Seahawks (9-5, dif +7.6, 4/5 G) vs Los Angeles Rams (8-6, dif +4.2, 3/5 G). Ritmo medio (~41.6 pts)."
+17:30,Indianapolis Colts @ Cincinnati Bengals,Cincinnati Bengals (11.3),72.3%,FUERTE,"Indianapolis Colts (4-10, dif -5.0, 2/5 G) vs Cincinnati Bengals (9-5, dif +4.3, 2/5 G). Ritmo medio (~47.4 pts)."
+21:00,Minnesota Vikings @ Washington Commanders,Minnesota Vikings (3.0),57.4%,AJUSTADA,"Minnesota Vikings (10-4, dif +3.6, 3/5 G) vs Washington Commanders (6-7, dif -1.4, 3/5 G). Ritmo medio (~40.8 pts)."
