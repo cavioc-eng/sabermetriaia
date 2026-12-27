@@ -1,3 +1,10 @@
 hora,equipo1,equipo2,ganador,margen_proyectado,confianza,nivel_senal,diferencia_neta,total_estimado
-17:30,Indianapolis Colts,Cincinnati Bengals,Cincinnati Bengals,11.3,72.3,FUERTE,9.3,47.4
-21:00,Minnesota Vikings,Washington Commanders,Minnesota Vikings,3.0,57.4,AJUSTADA,-5.0,40.8
+14:00,Atlanta Falcons,Tampa Bay Buccaneers,Tampa Bay Buccaneers,8.9,68.0,FUERTE,6.1,44.9
+14:00,Baltimore Ravens,Cleveland Browns,Cleveland Browns,7.5,65.5,FUERTE,3.1,43.7
+14:00,Miami Dolphins,Los Angeles Chargers,Los Angeles Chargers,6.0,62.8,MODERADA,3.2,42.9
+14:00,New Orleans Saints,Arizona Cardinals,New Orleans Saints,4.6,60.3,MODERADA,-6.6,49.1
+14:00,New York Jets,New England Patriots,New England Patriots,4.4,59.9,MODERADA,2.4,44.6
+14:00,Pittsburgh Steelers,Carolina Panthers,Carolina Panthers,4.5,60.1,MODERADA,0.9,46.8
+17:05,Las Vegas Raiders,Tennessee Titans,Tennessee Titans,0.6,53.1,AJUSTADA,-2.2,51.1
+17:25,Kansas City Chiefs,San Francisco 49ers,San Francisco 49ers,8.0,66.4,FUERTE,3.6,45.8
+21:20,Dallas Cowboys,Jacksonville Jaguars,Jacksonville Jaguars,14.6,74.0,FUERTE,11.0,51.2

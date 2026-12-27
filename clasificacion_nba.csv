@@ -2,30 +2,30 @@ conferencia,pos,equipo,pj,g,p,pct,pt,dif,ppg,papg,racha_5,forma
 Oeste,1,San Antonio Spurs,33,27,6,0.818,3791:3472,9.7,114.9,105.2,4/5 G,G-G-G-G-P
 Oeste,2,Los Angeles Lakers,31,23,8,0.742,3618:3498,3.9,116.7,112.8,3/5 G,P-P-G-G-G
 Oeste,3,Houston Rockets,30,22,8,0.733,3547:3271,9.2,118.2,109.0,3/5 G,G-P-G-G-P
-Oeste,4,Memphis Grizzlies,32,21,11,0.656,3696:3480,6.7,115.5,108.8,3/5 G,G-G-P-P-G
+Oeste,4,Memphis Grizzlies,33,22,11,0.667,3818:3580,7.2,115.7,108.5,3/5 G,G-G-G-P-P
 Oeste,5,Minnesota Timberwolves,32,21,11,0.656,3689:3476,6.7,115.3,108.6,1/5 G,P-G-P-P-P
-Oeste,6,Dallas Mavericks,29,18,11,0.621,3316:3244,2.4,114.3,111.9,4/5 G,G-G-G-P-G
+Oeste,6,Dallas Mavericks,30,19,11,0.633,3433:3353,2.6,114.4,111.8,4/5 G,G-G-G-G-P
 Oeste,7,Denver Nuggets,29,17,12,0.586,3367:3324,1.5,116.1,114.6,3/5 G,G-G-G-P-P
-Oeste,8,Portland Trail Blazers,30,17,13,0.567,3386:3311,2.5,112.9,110.4,2/5 G,P-P-G-G-P
-Oeste,9,Oklahoma City Thunder,31,17,14,0.548,3511:3432,2.6,113.3,110.7,3/5 G,G-G-P-G-P
-Oeste,10,Phoenix Suns,30,15,15,0.5,3361:3408,-1.6,112.0,113.6,4/5 G,P-G-G-G-G
-Oeste,11,Golden State Warriors,31,15,16,0.484,3505:3528,-0.7,113.1,113.8,1/5 G,P-P-P-G-P
-Oeste,12,Utah Jazz,31,8,23,0.258,3452:3637,-5.9,111.4,117.3,1/5 G,G-P-P-P-P
-Oeste,13,New Orleans Pelicans,32,8,24,0.25,3595:3796,-6.3,112.3,118.6,0/5 G,P-P-P-P-P
-Oeste,14,Los Angeles Clippers,29,6,23,0.207,3142:3359,-7.5,108.3,115.8,1/5 G,G-P-P-P-P
+Oeste,8,Oklahoma City Thunder,31,17,14,0.548,3511:3432,2.6,113.3,110.7,3/5 G,G-G-P-G-P
+Oeste,9,Portland Trail Blazers,31,17,14,0.548,3499:3434,2.1,112.9,110.8,2/5 G,P-P-P-G-G
+Oeste,10,Golden State Warriors,31,15,16,0.484,3505:3528,-0.7,113.1,113.8,1/5 G,P-P-P-G-P
+Oeste,11,Phoenix Suns,31,15,16,0.484,3470:3525,-1.8,111.9,113.7,3/5 G,P-P-G-G-G
+Oeste,12,Utah Jazz,32,8,24,0.25,3566:3755,-5.9,111.4,117.3,1/5 G,P-G-P-P-P
+Oeste,13,New Orleans Pelicans,33,8,25,0.242,3705:3909,-6.2,112.3,118.5,0/5 G,P-P-P-P-P
+Oeste,14,Los Angeles Clippers,30,6,24,0.2,3242:3481,-7.9,108.1,116.0,1/5 G,P-G-P-P-P
 Oeste,15,Sacramento Kings,29,4,25,0.138,3097:3443,-11.9,106.8,118.7,1/5 G,P-P-P-G-P
 Este,1,Boston Celtics,31,23,8,0.742,3539:3220,10.3,114.2,103.9,5/5 G,G-G-G-G-G
 Este,2,Miami Heat,31,20,11,0.645,3640:3634,0.2,117.4,117.2,3/5 G,P-P-G-G-G
 Este,3,Philadelphia 76ers,31,20,11,0.645,3434:3475,-1.3,110.8,112.1,2/5 G,G-P-P-G-P
-Este,4,Atlanta Hawks,29,18,11,0.621,3313:3232,2.8,114.2,111.4,3/5 G,G-P-G-P-G
-Este,5,Detroit Pistons,30,17,13,0.567,3338:3250,3.0,111.3,108.3,2/5 G,P-G-P-G-P
-Este,6,Orlando Magic,29,15,14,0.517,3178:3168,0.4,109.6,109.2,2/5 G,P-P-G-P-G
+Este,4,Atlanta Hawks,30,18,12,0.6,3420:3343,2.6,114.0,111.4,3/5 G,P-G-P-G-G
+Este,5,Detroit Pistons,31,18,13,0.581,3453:3356,3.1,111.4,108.3,3/5 G,G-P-G-P-G
+Este,6,Orlando Magic,30,16,14,0.533,3272:3252,0.7,109.1,108.4,3/5 G,G-P-G-P-G
 Este,7,New York Knicks,31,15,16,0.484,3367:3311,1.8,108.6,106.8,1/5 G,P-P-P-P-G
-Este,8,Cleveland Cavaliers,31,14,17,0.452,3575:3622,-1.5,115.3,116.8,4/5 G,G-G-G-P-G
-Este,9,Indiana Pacers,30,13,17,0.433,3413:3381,1.1,113.8,112.7,3/5 G,G-P-G-P-G
-Este,10,Chicago Bulls,30,13,17,0.433,3476:3566,-3.0,115.9,118.9,3/5 G,G-P-P-G-G
-Este,11,Toronto Raptors,30,12,18,0.4,3339:3372,-1.1,111.3,112.4,2/5 G,P-P-G-G-P
-Este,12,Charlotte Hornets,29,11,18,0.379,3039:3151,-3.9,104.8,108.7,4/5 G,G-G-P-G-G
-Este,13,Brooklyn Nets,30,11,19,0.367,3295:3425,-4.4,109.8,114.2,2/5 G,P-G-G-P-P
-Este,14,Washington Wizards,31,11,20,0.355,3376:3567,-6.2,108.9,115.1,2/5 G,P-G-P-G-P
+Este,8,Indiana Pacers,31,14,17,0.452,3531:3495,1.2,113.9,112.7,3/5 G,G-P-G-P-G
+Este,9,Cleveland Cavaliers,31,14,17,0.452,3575:3622,-1.5,115.3,116.8,4/5 G,G-G-G-P-G
+Este,10,Chicago Bulls,31,13,18,0.419,3582:3681,-3.2,115.5,118.7,2/5 G,P-G-P-P-G
+Este,11,Charlotte Hornets,30,12,18,0.4,3150:3258,-3.6,105.0,108.6,4/5 G,G-G-G-P-G
+Este,12,Toronto Raptors,31,12,19,0.387,3423:3466,-1.4,110.4,111.8,2/5 G,P-P-P-G-G
+Este,13,Brooklyn Nets,31,12,19,0.387,3408:3535,-4.1,109.9,114.0,3/5 G,G-P-G-G-P
+Este,14,Washington Wizards,32,12,20,0.375,3499:3680,-5.7,109.3,115.0,2/5 G,P-G-P-G-P
 Este,15,Milwaukee Bucks,32,5,27,0.156,3494:3836,-10.7,109.2,119.9,0/5 G,P-P-P-P-P
