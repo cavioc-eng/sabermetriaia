@@ -1,10 +1,2 @@
 hora,partido,lectura_modelo,probabilidad,nivel_senal,estado_verificacion
-14:00,Atlanta Falcons @ Tampa Bay Buccaneers,Tampa Bay Buccaneers (8.9),68.0%,FUERTE,"Atlanta Falcons (4-10, dif -6.6, 1/5 G) vs Tampa Bay Buccaneers (5-9, dif -0.5, 2/5 G). Ritmo medio (~44.9 pts)."
-14:00,Baltimore Ravens @ Cleveland Browns,Cleveland Browns (7.5),65.5%,FUERTE,"Baltimore Ravens (4-9, dif -4.0, 0/5 G) vs Cleveland Browns (8-6, dif -0.9, 3/5 G). Ritmo medio (~43.7 pts)."
-14:00,Miami Dolphins @ Los Angeles Chargers,Los Angeles Chargers (6.0),62.8%,MODERADA,"Miami Dolphins (1-13, dif -11.6, 0/5 G) vs Los Angeles Chargers (2-12, dif -8.4, 1/5 G). Ritmo medio (~42.9 pts)."
-14:00,New Orleans Saints @ Arizona Cardinals,New Orleans Saints (4.6),60.3%,MODERADA,"New Orleans Saints (4-10, dif -5.0, 1/5 G) vs Arizona Cardinals (4-10, dif -11.6, 1/5 G). Ritmo medio (~49.1 pts)."
-14:00,New York Jets @ New England Patriots,New England Patriots (4.4),59.9%,MODERADA,"New York Jets (5-9, dif -1.9, 3/5 G) vs New England Patriots (8-6, dif +0.5, 3/5 G). Ritmo medio (~44.6 pts)."
-14:00,Pittsburgh Steelers @ Carolina Panthers,Carolina Panthers (4.5),60.1%,MODERADA,"Pittsburgh Steelers (8-5, dif +1.4, 2/5 G) vs Carolina Panthers (8-6, dif +2.3, 4/5 G). Ritmo medio (~46.8 pts)."
-17:05,Las Vegas Raiders @ Tennessee Titans,Tennessee Titans (0.6),53.1%,AJUSTADA,"Las Vegas Raiders (5-9, dif -5.2, 1/5 G) vs Tennessee Titans (3-11, dif -7.4, 2/5 G). Ritmo alto (~51.1 pts)."
-17:25,Kansas City Chiefs @ San Francisco 49ers,San Francisco 49ers (8.0),66.4%,FUERTE,"Kansas City Chiefs (9-5, dif +7.0, 2/5 G) vs San Francisco 49ers (13-1, dif +10.6, 5/5 G). Ritmo medio (~45.8 pts)."
-21:20,Dallas Cowboys @ Jacksonville Jaguars,Jacksonville Jaguars (14.6),74.0%,FUERTE,"Dallas Cowboys (5-9, dif -0.7, 1/5 G) vs Jacksonville Jaguars (10-4, dif +10.3, 3/5 G). Ritmo alto (~51.2 pts)."
+21:15,Detroit Lions @ New York Giants,Detroit Lions (5.6),62.1%,MODERADA,"Detroit Lions (11-3, dif +5.8, 4/5 G) vs New York Giants (8-5, dif -1.0, 3/5 G). Ritmo medio (~48.6 pts)."

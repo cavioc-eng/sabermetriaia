@@ -1,13 +1,5 @@
 hora,equipo1,equipo2,ganador,spread,total_ou,recomendacion_ou,probabilidad
-16:30,Houston Rockets,Oklahoma City Thunder,Houston Rockets,5.1,225.6,RITMO MEDIO,61.2
-19:00,Cleveland Cavaliers,Washington Wizards,Cleveland Cavaliers,4.3,228.2,RITMO MEDIO,59.7
-19:00,Miami Heat,Charlotte Hornets,Miami Heat,1.5,224.1,RITMO MEDIO,54.7
-19:00,New York Knicks,Brooklyn Nets,New York Knicks,2.8,219.6,RITMO MEDIO,57.0
-19:00,Orlando Magic,Milwaukee Bucks,Orlando Magic,12.3,223.3,RITMO MEDIO,74.0
-19:00,Sacramento Kings,Utah Jazz,Utah Jazz,-7.5,227.1,RITMO MEDIO,65.5
-20:00,Detroit Pistons,Portland Trail Blazers,Detroit Pistons,0.3,221.7,RITMO MEDIO,52.5
-20:00,San Antonio Spurs,Atlanta Hawks,San Antonio Spurs,6.4,222.8,RITMO MEDIO,63.5
-21:00,Denver Nuggets,Indiana Pacers,Indiana Pacers,-1.2,228.7,RITMO MEDIO,54.2
-21:30,Golden State Warriors,Minnesota Timberwolves,Minnesota Timberwolves,-8.9,225.4,RITMO MEDIO,68.0
-22:00,Los Angeles Clippers,Philadelphia 76ers,Philadelphia 76ers,-8.9,223.5,RITMO MEDIO,68.0
-22:00,Los Angeles Lakers,Memphis Grizzlies,Memphis Grizzlies,-4.8,226.8,RITMO MEDIO,60.6
+20:30,Toronto Raptors,New Orleans Pelicans,Toronto Raptors,4.9,226.5,RITMO MEDIO,60.8
+21:00,Boston Celtics,Cleveland Cavaliers,Boston Celtics,10.4,225.1,RITMO MEDIO,70.7
+22:00,Phoenix Suns,Golden State Warriors,Golden State Warriors,-1.0,225.9,RITMO MEDIO,53.8
+23:30,Denver Nuggets,Minnesota Timberwolves,Minnesota Timberwolves,-3.3,227.0,RITMO MEDIO,57.9
