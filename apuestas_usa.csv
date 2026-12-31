@@ -1,7 +1,10 @@
 hora,equipo1,equipo2,ganador,spread,total_ou,recomendacion_ou,probabilidad
-20:00,Detroit Pistons,New Orleans Pelicans,Detroit Pistons,10.5,224.5,RITMO MEDIO,70.9
-20:30,Toronto Raptors,Washington Wizards,Toronto Raptors,3.5,223.0,RITMO MEDIO,58.3
-21:00,Chicago Bulls,Boston Celtics,Boston Celtics,-18.2,226.6,RITMO MEDIO,74.0
-22:00,Phoenix Suns,Philadelphia 76ers,Philadelphia 76ers,-3.2,224.2,RITMO MEDIO,57.8
-22:00,Utah Jazz,New York Knicks,New York Knicks,-8.2,222.3,RITMO MEDIO,66.8
-23:00,Golden State Warriors,Houston Rockets,Houston Rockets,-10.7,226.8,RITMO MEDIO,71.3
+14:00,Charlotte Hornets,San Antonio Spurs,San Antonio Spurs,-14.6,217.2,RITMO MEDIO,74.0
+16:00,Atlanta Hawks,Milwaukee Bucks,Atlanta Hawks,12.5,226.8,RITMO MEDIO,74.0
+16:00,Cleveland Cavaliers,Los Angeles Clippers,Cleveland Cavaliers,7.1,228.8,RITMO MEDIO,64.8
+16:00,Indiana Pacers,Orlando Magic,Orlando Magic,-1.6,221.4,RITMO MEDIO,54.9
+17:00,Minnesota Timberwolves,Denver Nuggets,Minnesota Timberwolves,1.8,226.7,RITMO MEDIO,55.2
+19:00,Sacramento Kings,Brooklyn Nets,Brooklyn Nets,-11.3,225.1,RITMO MEDIO,72.3
+21:00,New Orleans Pelicans,Los Angeles Lakers,Los Angeles Lakers,-15.2,229.3,RITMO MEDIO,74.0
+21:00,Oklahoma City Thunder,Miami Heat,Oklahoma City Thunder,4.7,229.1,RITMO MEDIO,60.5
+22:00,Phoenix Suns,New York Knicks,New York Knicks,-4.2,220.9,RITMO MEDIO,59.6

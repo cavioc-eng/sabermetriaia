@@ -1,7 +1,10 @@
 hora,equipo1,equipo2,ganador,margen_proyectado,confianza,nivel_senal,diferencia_neta,total_estimado
-20:00,Detroit Pistons,New Orleans Pelicans,Detroit Pistons,10.5,70.9,FUERTE,-9.6,224.5
-20:30,Toronto Raptors,Washington Wizards,Toronto Raptors,3.5,58.3,MODERADA,-5.0,223.0
-21:00,Chicago Bulls,Boston Celtics,Boston Celtics,18.2,74.0,FUERTE,13.5,226.6
-22:00,Phoenix Suns,Philadelphia 76ers,Philadelphia 76ers,3.2,57.8,MODERADA,1.7,224.2
-22:00,Utah Jazz,New York Knicks,New York Knicks,8.2,66.8,FUERTE,7.5,222.3
-23:00,Golden State Warriors,Houston Rockets,Houston Rockets,10.7,71.3,FUERTE,8.4,226.8
+14:00,Charlotte Hornets,San Antonio Spurs,San Antonio Spurs,14.6,74.0,FUERTE,13.1,217.2
+16:00,Atlanta Hawks,Milwaukee Bucks,Atlanta Hawks,12.5,74.0,FUERTE,-12.4,226.8
+16:00,Cleveland Cavaliers,Los Angeles Clippers,Cleveland Cavaliers,7.1,64.8,FUERTE,-6.2,228.8
+16:00,Indiana Pacers,Orlando Magic,Orlando Magic,1.6,54.9,AJUSTADA,0.1,221.4
+17:00,Minnesota Timberwolves,Denver Nuggets,Minnesota Timberwolves,1.8,55.2,AJUSTADA,-4.9,226.7
+19:00,Sacramento Kings,Brooklyn Nets,Brooklyn Nets,11.3,72.3,FUERTE,8.2,225.1
+21:00,New Orleans Pelicans,Los Angeles Lakers,Los Angeles Lakers,15.2,74.0,FUERTE,11.3,229.3
+21:00,Oklahoma City Thunder,Miami Heat,Oklahoma City Thunder,4.7,60.5,MODERADA,-3.8,229.1
+22:00,Phoenix Suns,New York Knicks,New York Knicks,4.2,59.6,MODERADA,3.5,220.9
